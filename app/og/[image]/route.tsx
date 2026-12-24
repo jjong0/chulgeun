@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { getItem } from "@/lib/data";
 import { SUNDAY_FIRST, inkOf, monthCells } from "@/lib/calendar";
@@ -15,26 +17,25 @@ export const dynamic = "force-static";
 export const dynamicParams = false;
 export const generateStaticParams = () => ogImages.map((name) => ({ image: `${name}.png` }));
 
-/** 빌드 중에 연결이 한 번 끊겼다고 배포가 멈추지 않게 세 번까지 받아 본다. */
-async function download(url: string, tries = 3): Promise<Response> {
-  try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(10_000) });
-    if (!res.ok) throw new Error(`${res.status} ${url}`);
-    return res;
-  } catch (e) {
-    if (tries <= 1) throw e;
-    await new Promise((done) => setTimeout(done, 500));
-    return download(url, tries - 1);
-  }
-}
+/** 설치된 글꼴 파일을 읽는다. 빌드할 때 글꼴 서버가 느려도 그림은 만들어진다. ImageResponse는 woff2를 읽지 못해 woff를 쓴다. */
+const font = (file: string) => readFile(join(process.cwd(), "node_modules/@fontsource", file));
 
-/** 그림에 쓰는 글자만 담은 글꼴을 받는다. ImageResponse는 woff2를 읽지 못해 ttf가 필요하다. */
-async function loadFont(family: string, text: string): Promise<ArrayBuffer> {
-  const css = await download(`https://fonts.googleapis.com/css2?family=${family}&text=${encodeURIComponent(text)}`).then((r) => r.text());
-  const url = css.match(/src: url\((.+?)\) format\('(?:truetype|opentype)'\)/)?.[1];
-  if (!url) throw new Error(`공유 이미지 글꼴을 받지 못했어요: ${family}`);
-  return download(url).then((r) => r.arrayBuffer());
-}
+const loadFonts = async () => {
+  const [titleKorean, titleLatin, bodyKorean, bodyLatin, numerals] = await Promise.all([
+    font("gothic-a1/files/gothic-a1-korean-900-normal.woff"),
+    font("gothic-a1/files/gothic-a1-latin-900-normal.woff"),
+    font("gothic-a1/files/gothic-a1-korean-700-normal.woff"),
+    font("gothic-a1/files/gothic-a1-latin-700-normal.woff"),
+    font("archivo-narrow/files/archivo-narrow-latin-700-normal.woff"),
+  ]);
+  return [
+    { name: "Title", data: titleLatin, weight: 900 as const },
+    { name: "TitleKorean", data: titleKorean, weight: 900 as const },
+    { name: "Body", data: bodyLatin, weight: 700 as const },
+    { name: "BodyKorean", data: bodyKorean, weight: 700 as const },
+    { name: "Numerals", data: numerals, weight: 700 as const },
+  ];
+};
 
 export async function GET(_: Request, { params }: RouteContext<"/og/[image]">) {
   const name = (await params).image.replace(/\.png$/, "");
@@ -50,29 +51,23 @@ export async function GET(_: Request, { params }: RouteContext<"/og/[image]">) {
   const cells = monthCells(month);
   const stamped = new Map(shifts.map((s, i) => [s.date, i === shifts.length - 1]));
 
-  const [title, body, numerals] = await Promise.all([
-    loadFont("Gothic+A1:wght@900", [...lines, count, "월", ...WEEKDAYS].join("")),
-    loadFont("Gothic+A1:wght@700", [example.name, DEFAULT_PLAN_TEXT, year].join("")),
-    loadFont("Archivo:wdth,wght@78,800", "0123456789"),
-  ]);
-
   // 화면과 같은 벽걸이 달력. ImageResponse는 grid를 그리지 못해 flex로 칸을 나눈다.
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#fff", fontFamily: "Body", color: "#000" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#fff", fontFamily: "Body, BodyKorean", color: "#000" }}>
         <div style={{ height: 34, display: "flex", alignItems: "center", justifyContent: "center", background: PRINT }}>
           <div style={{ width: 16, height: 16, borderRadius: 8, background: "#c3ccc8" }} />
         </div>
         <div style={{ flex: 1, display: "flex" }}>
           <div style={{ width: 580, display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "44px 0 44px 48px" }}>
-            <div style={{ display: "flex", flexDirection: "column", fontFamily: "Title", fontSize: lines[0].length > 7 ? 82 : 92, lineHeight: 1.16, letterSpacing: "-0.055em" }}>
+            <div style={{ display: "flex", flexDirection: "column", fontFamily: "Title, TitleKorean", fontSize: lines[0].length > 7 ? 82 : 92, lineHeight: 1.16, letterSpacing: "-0.055em" }}>
               {lines.map((line) => (
                 <span key={line}>{line}</span>
               ))}
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
               <span style={{ fontSize: 30 }}>{example.name}</span>
-              <span style={{ marginTop: 8, fontFamily: "Title", fontSize: 72, lineHeight: 1.2, letterSpacing: "-0.055em", color: RED }}>{count}</span>
+              <span style={{ marginTop: 8, fontFamily: "Title, TitleKorean", fontSize: 72, lineHeight: 1.2, letterSpacing: "-0.055em", color: RED }}>{count}</span>
               <span style={{ marginTop: 6, fontSize: 24, color: "#555d59" }}>{DEFAULT_PLAN_TEXT}</span>
             </div>
           </div>
@@ -80,9 +75,9 @@ export async function GET(_: Request, { params }: RouteContext<"/og/[image]">) {
             <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "center", color: RED }}>
               <span style={{ marginRight: 16, marginBottom: 12, fontSize: 24, color: "#000" }}>{year}</span>
               <span style={{ fontFamily: "Numerals", fontSize: 112, lineHeight: 1, letterSpacing: "-0.04em" }}>{Number(month.slice(5))}</span>
-              <span style={{ marginLeft: 6, marginBottom: 12, fontFamily: "Title", fontSize: 28 }}>월</span>
+              <span style={{ marginLeft: 6, marginBottom: 12, fontFamily: "Title, TitleKorean", fontSize: 28 }}>월</span>
             </div>
-            <div style={{ display: "flex", marginTop: 4, borderTop: "3px solid #000", borderBottom: "3px solid #000", fontFamily: "Title", fontSize: 24 }}>
+            <div style={{ display: "flex", marginTop: 4, borderTop: "3px solid #000", borderBottom: "3px solid #000", fontFamily: "Title, TitleKorean", fontSize: 24 }}>
               {SUNDAY_FIRST.map((day) => {
                 const works = DEFAULT_PLAN.hoursByDay[day] > 0;
                 const ink = day === 6 ? INK.red : day === 5 ? INK.blue : INK.black;
@@ -112,11 +107,7 @@ export async function GET(_: Request, { params }: RouteContext<"/og/[image]">) {
     {
       width: 1200,
       height: 630,
-      fonts: [
-        { name: "Title", data: title, weight: 900 },
-        { name: "Body", data: body, weight: 700 },
-        { name: "Numerals", data: numerals, weight: 800 },
-      ],
+      fonts: await loadFonts(),
     },
   );
 }

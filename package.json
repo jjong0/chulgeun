@@ -21,6 +21,8 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@fontsource/archivo-narrow": "5.3.1",
+    "@fontsource/gothic-a1": "5.3.1",
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
