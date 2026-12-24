@@ -4,7 +4,7 @@
 
 **바로 써 보기: https://chulgeun-vert.vercel.app**
 
-시연 영상(47초): https://youtu.be/D0-bx-2hd-A
+시연 영상(53초): https://youtu.be/6KYGOv6c50w
 
 ![첫 화면. 갤럭시 버즈 4 프로를 사려면 몇 번 출근해야 하는지 달력에 도장으로 보여 준다](docs/screenshot.png)
 
