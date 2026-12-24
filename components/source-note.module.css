@@ -1,0 +1,17 @@
+.notes {
+  margin: 0;
+  padding: 14px 14px 14px 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.notes li + li {
+  margin-top: 4px;
+}
+
+@media (min-width: 860px) {
+  .notes {
+    padding: 16px 24px 16px 0;
+  }
+}

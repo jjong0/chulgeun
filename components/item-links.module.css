@@ -1,0 +1,18 @@
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+
+.nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+}
+
+.nav a[aria-current] {
+  color: var(--pen);
+  font-weight: 900;
+  text-decoration: none;
+}

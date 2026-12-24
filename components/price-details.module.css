@@ -1,0 +1,121 @@
+.details summary {
+  width: fit-content;
+  padding: 11px 0;
+  color: var(--print);
+  font-size: 14px;
+  line-height: 22px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.details summary::-webkit-details-marker {
+  display: none;
+}
+
+.details[open] {
+  padding-bottom: 8px;
+}
+
+.caution {
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.quote {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.quote blockquote {
+  margin: 0;
+}
+
+.quote figcaption {
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.form label {
+  color: var(--print);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.inputs {
+  margin-top: 6px;
+  display: flex;
+  max-width: 300px;
+  border: 1px solid var(--print);
+}
+
+.won {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 12px;
+}
+
+.won input {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.won input::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+
+.won input:focus-visible {
+  outline: 0;
+}
+
+.won:focus-within {
+  outline: 3px solid var(--pen);
+  outline-offset: -2px;
+}
+
+.inputs button {
+  flex: none;
+  width: 64px;
+  padding: 0;
+  border: 0;
+  background: var(--print);
+  color: var(--paper);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.inputs button:hover {
+  background: var(--pen);
+}
+
+.error {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.reset {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--print);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

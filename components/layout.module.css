@@ -1,0 +1,47 @@
+/* 벽에 건 달력 한 부. 위는 못 구멍이 뚫린 초록 철이고, 아래로 다음 장들이 조금씩 보인다 */
+.sheet {
+  max-width: 1080px;
+  margin: 10px 8px 22px;
+  background: var(--paper);
+  box-shadow:
+    0 1px 0 var(--soft),
+    0 4px 0 var(--paper),
+    0 5px 0 var(--soft),
+    0 8px 0 var(--paper),
+    0 9px 0 var(--soft);
+  overflow: clip; /* 찍히는 순간의 도장이 화면을 넓히지 않게 한다 */
+}
+
+.sheet::before {
+  content: "";
+  display: block;
+  height: 26px;
+  background: radial-gradient(circle at 50% 50%, var(--desk) 5.5px, var(--print) 6px);
+}
+
+.head {
+  padding: 26px 14px 24px;
+  text-align: center;
+}
+
+.title {
+  font-weight: 900;
+  font-size: clamp(33px, 9.4vw, 62px);
+  line-height: 1.16;
+  letter-spacing: -0.055em;
+}
+
+.title span {
+  display: inline-block;
+}
+
+@media (min-width: 860px) {
+  .sheet {
+    margin: 32px auto 48px;
+    width: calc(100% - 64px);
+  }
+
+  .head {
+    padding: 38px 40px 36px;
+  }
+}

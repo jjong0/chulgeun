@@ -1,0 +1,100 @@
+.stepper {
+  display: flex;
+  align-items: stretch;
+}
+
+.hours {
+  flex: 1;
+  padding: 0 14px 0 0;
+  align-self: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.stepper button {
+  width: 52px;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--print);
+  font-size: 22px;
+}
+
+.stepper button:hover:enabled {
+  background: var(--tint);
+}
+
+.stepper button:disabled {
+  color: var(--rule);
+  cursor: default;
+}
+
+.stepper button:focus-visible {
+  outline-offset: -3px;
+}
+
+.won {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 14px;
+  cursor: text;
+}
+
+.won input {
+  /* 숫자 바로 뒤에 "원"이 붙도록 글자 수만큼만 차지한다 */
+  field-sizing: content;
+  min-width: calc(1ch + 4px);
+  max-width: 100%;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.won input:focus-visible {
+  outline: 0;
+}
+
+.won:focus-within {
+  outline: 3px solid var(--pen);
+  outline-offset: -3px;
+}
+
+.hint {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.holiday {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 14px 0 0;
+  cursor: pointer;
+}
+
+.holiday input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--pen);
+}
+
+@media (min-width: 860px) {
+  .hours,
+  .holiday {
+    padding-inline: 0 24px;
+  }
+
+  .won {
+    padding-right: 24px;
+  }
+
+}

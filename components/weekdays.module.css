@@ -1,0 +1,41 @@
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.day {
+  --ink: var(--pen);
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-block: 2px solid var(--pen);
+  background: transparent;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.day[data-ink="red"] {
+  --ink: var(--red);
+}
+
+.day[data-ink="blue"] {
+  --ink: var(--blue);
+}
+
+.day:hover {
+  background: var(--tint);
+}
+
+.day[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.day:focus-visible {
+  outline-offset: -5px;
+}
+
+.day[aria-pressed="true"]:focus-visible {
+  outline-color: var(--paper);
+}

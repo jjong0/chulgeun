@@ -1,0 +1,121 @@
+.loading {
+  min-height: 70vh;
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 20px 14px 28px;
+  border-top: 2px solid var(--pen);
+}
+
+.closed {
+  width: 100%;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.find {
+  min-height: 56px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 28px;
+  background: var(--print);
+  color: var(--paper);
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.find:hover {
+  background: var(--pen);
+  color: var(--paper);
+}
+
+.source {
+  display: block;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+/* 도장을 찍는 단추만 도장 잉크 색이다 */
+.stamp {
+  width: 100%;
+  min-height: 64px;
+  margin-top: 14px;
+  border: 3px solid var(--red);
+  background: var(--red);
+  color: var(--paper);
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.stamp:hover:enabled {
+  border-color: var(--pen);
+  background: var(--pen);
+}
+
+.stamp[data-done="true"] {
+  background: var(--paper);
+  color: var(--red);
+}
+
+.stamp[data-done="true"]:hover {
+  border-color: var(--pen);
+  background: var(--paper);
+  color: var(--pen);
+}
+
+.stamp:disabled {
+  border-color: var(--rule);
+  background: var(--paper);
+  color: var(--soft);
+  cursor: default;
+}
+
+.rest {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 18px;
+  margin-top: 6px;
+}
+
+.price[open] {
+  flex-basis: 100%;
+  padding-bottom: 10px;
+}
+
+.link {
+  width: fit-content;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--print);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.link::-webkit-details-marker {
+  display: none;
+}
+
+@media (min-width: 860px) {
+  .empty {
+    padding: 28px 24px 36px;
+  }
+}

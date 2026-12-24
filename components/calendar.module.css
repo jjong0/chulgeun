@@ -1,0 +1,288 @@
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 14px 10px 6px;
+}
+
+.month {
+  position: relative;
+  min-width: 104px;
+  color: var(--red);
+  text-align: center;
+}
+
+.year {
+  display: block;
+  color: var(--pen);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.number {
+  font-family: var(--font-numerals), "Arial Narrow", sans-serif;
+  font-size: 92px;
+  font-stretch: 80%;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.unit {
+  margin-left: 2px;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.mini {
+  width: 100%;
+  max-width: 126px;
+  padding: 2px 4px 6px;
+  border: 0;
+  background: transparent;
+  text-align: center;
+}
+
+.mini:last-child {
+  justify-self: end;
+}
+
+.mini[aria-disabled="true"] {
+  cursor: default;
+}
+
+.mini[aria-disabled="false"]:hover {
+  background: var(--tint);
+}
+
+.miniName {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mini[aria-disabled="false"] .miniName {
+  color: var(--print);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.miniDays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-top: 2px;
+  font-family: var(--font-numerals), "Arial Narrow", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 14px;
+}
+
+.miniDays span {
+  min-width: 0;
+}
+
+.miniDays [data-ink="red"],
+.days [data-ink="red"] {
+  color: var(--red);
+}
+
+.miniDays [data-ink="blue"],
+.days [data-ink="blue"] {
+  color: var(--blue);
+}
+
+.miniDays [data-stamp="open"] {
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.miniDays [data-stamp]:not([data-stamp="open"]) {
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--paper);
+}
+
+.hint {
+  padding: 4px 14px 6px;
+  font-size: 14px;
+  text-align: center;
+  color: var(--soft);
+}
+
+.days {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.days td {
+  height: 68px;
+  padding: 5px 0 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: center;
+  vertical-align: top;
+}
+
+.day {
+  position: relative;
+  display: block;
+  width: 42px;
+  height: 40px;
+  margin: 0 auto;
+  font-family: var(--font-numerals), "Arial Narrow", sans-serif;
+  font-size: 31px;
+  font-stretch: 78%;
+  font-weight: 800;
+  line-height: 41px;
+  letter-spacing: -0.03em;
+}
+
+/* 도장을 찍는 칸. 날짜 칸 전체를 누른다 */
+.days td:has(.press) {
+  padding: 0;
+}
+
+.press {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 67px;
+  padding: 5px 0 0;
+  border: 0;
+  background: transparent;
+}
+
+.press:hover {
+  background: var(--tint);
+}
+
+.press:focus-visible {
+  outline-offset: -3px;
+}
+
+/* 고무도장. 잉크가 군데군데 덜 묻고, 찍을 때마다 조금씩 돌아간다 */
+.day[data-stamp]::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 46px;
+  height: 46px;
+  border: 3.5px solid var(--red);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(var(--tilt));
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.4' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 6.4'/%3E%3C/filter%3E%3Crect width='60' height='60' filter='url(%23a)'/%3E%3C/svg%3E");
+}
+
+.day[data-stamp="final"] {
+  isolation: isolate;
+  color: var(--paper);
+}
+
+.day[data-stamp="final"]::after {
+  z-index: -1;
+  background: var(--red);
+  mask: none;
+}
+
+/* 아직 찍지 않은 자리 */
+.day[data-stamp="open"]::after {
+  border: 2px dashed var(--soft);
+  mask: none;
+}
+
+.small {
+  display: block;
+  margin-top: 3px;
+  color: var(--pen);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: -0.02em;
+}
+
+.day[data-stamp="final"] + .small {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.foot {
+  padding: 12px 14px 16px;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.calendar[data-pending="true"] :is(.head, tbody) {
+  visibility: hidden;
+}
+
+/* 펼친 달의 첫 출근부터 차례로 찍힌다 */
+@media (prefers-reduced-motion: no-preference) {
+  .calendar[data-pending="false"] .day[data-stamp]:not([data-stamp="open"])::after {
+    animation: press 170ms cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+    animation-delay: calc(var(--turn) * 55ms);
+  }
+}
+
+@keyframes press {
+  from {
+    opacity: 0.2;
+    transform: translate(-50%, -50%) rotate(var(--tilt)) scale(1.35);
+  }
+}
+
+@media (min-width: 860px) {
+  .head {
+    padding: 4px 24px 8px;
+  }
+
+  .number {
+    font-size: 116px;
+  }
+
+  .mini {
+    max-width: 160px;
+  }
+
+  .miniDays {
+    font-size: 11.5px;
+    line-height: 15px;
+  }
+
+  .days td {
+    height: 86px;
+    padding-top: 8px;
+  }
+
+  .press {
+    min-height: 85px;
+    padding-top: 8px;
+  }
+
+  .day {
+    width: 52px;
+    height: 48px;
+    font-size: 40px;
+    line-height: 49px;
+  }
+
+  .day[data-stamp]::after {
+    width: 57px;
+    height: 57px;
+    border-width: 4px;
+  }
+
+  .day[data-stamp="open"]::after {
+    border-width: 2px;
+  }
+
+  .small {
+    margin-top: 5px;
+    font-size: 13px;
+  }
+
+  .foot {
+    padding: 14px 24px 22px;
+  }
+}

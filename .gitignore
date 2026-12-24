@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+data/price-check.json
+*.tsbuildinfo
+.DS_Store
+next-env.d.ts
+.vercel/
+*.pem
+npm-debug.log*

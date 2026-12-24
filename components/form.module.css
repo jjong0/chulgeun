@@ -1,0 +1,27 @@
+/* 달력 아래 메모 칸의 한 줄 */
+.row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  border-top: 1px solid var(--rule);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  padding: 10px 8px 10px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+@media (min-width: 860px) {
+  .row {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+
+  .label {
+    padding-left: 24px;
+    font-size: 15px;
+  }
+}

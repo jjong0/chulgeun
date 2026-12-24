@@ -1,0 +1,138 @@
+.head {
+  padding: 20px 14px 12px;
+  border-top: 2px solid var(--pen);
+}
+
+.head h2 {
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.4;
+}
+
+.head p,
+.small {
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list h3 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.product {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  border-top: 1px solid var(--rule);
+  scroll-margin: 12px;
+}
+
+.product:focus {
+  outline: 3px solid var(--pen);
+  outline-offset: -3px;
+}
+
+.date {
+  display: grid;
+  align-content: start;
+  padding: 16px 0 12px;
+}
+
+.date[data-pending="true"] {
+  visibility: hidden;
+}
+
+.noDate {
+  padding: 0 8px 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.what {
+  min-width: 0;
+  padding: 14px 14px 2px 0;
+}
+
+.count {
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.35;
+  color: var(--red);
+}
+
+.choose {
+  grid-column: 2;
+  justify-self: start;
+  min-height: 46px;
+  margin: 0 14px 16px 0;
+  padding: 0 18px;
+  border: 2px solid var(--print);
+  background: transparent;
+  color: var(--print);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.choose:hover {
+  background: var(--tint);
+}
+
+.choose[data-chosen="true"] {
+  background: var(--print);
+  color: var(--paper);
+}
+
+.unpriced {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.more {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  background: var(--tint);
+  color: var(--print);
+  font-weight: 700;
+}
+
+.more:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (min-width: 860px) {
+  .head {
+    padding: 28px 24px 14px;
+  }
+
+  .product {
+    grid-template-columns: 132px minmax(0, 1fr) 190px;
+    align-items: center;
+  }
+
+  .what {
+    padding-block: 18px 8px;
+  }
+
+  .choose {
+    grid-column: auto;
+    justify-self: end;
+    margin: 0 24px 0 0;
+  }
+
+  .unpriced {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: center;
+    padding: 14px 24px;
+  }
+}

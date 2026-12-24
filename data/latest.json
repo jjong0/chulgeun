@@ -1,0 +1,1805 @@
+{
+  "weekStart": "2026-12-20",
+  "items": [
+    {
+      "slug": "earphones",
+      "label": "무선 이어폰",
+      "question": "무선 이어폰 추천해 줘",
+      "questionSlug": "electronics-audio-best-general",
+      "products": [
+        {
+          "entityId": "50837f53-e2d6-40e3-8dac-f628cbb9512f",
+          "name": "QCY 멜로버즈 프로 플러스",
+          "models": [
+            "Claude Haiku 5.5",
+            "Google AI Overviews",
+            "Naver AI Briefing"
+          ],
+          "price": {
+            "min": 40000,
+            "max": 49999,
+            "modelId": "anthropic/claude-haiku-5.5",
+            "model": "Claude Haiku 5.5",
+            "quote": "4만 원대로는 QCY 멜로버즈 프로 플러스도 있는데, 노이즈캔슬링과 LDAC가 붙었지만 앱 연결이 번거롭고 LDAC를 켜면 멀티포인트가 꺼집니다.",
+            "needsReview": true
+          },
+          "prices": [
+            {
+              "modelId": "anthropic/claude-haiku-5.5",
+              "model": "Claude Haiku 5.5",
+              "quote": "4만 원대로는 QCY 멜로버즈 프로 플러스도 있는데, 노이즈캔슬링과 LDAC가 붙었지만 앱 연결이 번거롭고 LDAC를 켜면 멀티포인트가 꺼집니다.",
+              "min": 40000,
+              "max": 49999
+            },
+            {
+              "modelId": "serpapi/naver-ai-overview",
+              "model": "Naver AI Briefing",
+              "quote": "| 가성비/입문용 | QCY 멜로버즈 프로 플러스 | 4만 원대에서 LDAC 및 노이즈 캔슬링 기능을 경험할 수 있음 | 예산이 제한적이거나 서브/입문용으로 찾는 사용자 |",
+              "min": 40000,
+              "max": 49999
+            }
+          ]
+        },
+        {
+          "entityId": "b3fa4ba1-71b9-4ce9-8060-55d97b835f92",
+          "name": "QCY HT08",
+          "models": [
+            "Gemini 3.5 Flash-Lite"
+          ],
+          "price": {
+            "min": 30000,
+            "max": 49999,
+            "modelId": "google/gemini-3.5-flash-lite",
+            "model": "Gemini 3.5 Flash-Lite",
+            "quote": "*   특징: 3~4만 원대의 파격적인 가격에 노이즈 캔슬링과 기본 기능을 알차게 꾹 눌러 담은 입문용·전투용 끝판왕입니다.",
+            "needsReview": true
+          },
+          "prices": [
+            {
+              "modelId": "google/gemini-3.5-flash-lite",
+              "model": "Gemini 3.5 Flash-Lite",
+              "quote": "*   특징: 3~4만 원대의 파격적인 가격에 노이즈 캔슬링과 기본 기능을 알차게 꾹 눌러 담은 입문용·전투용 끝판왕입니다.",
+              "min": 30000,
+              "max": 49999
+            }
+          ]
+        },
+        {
+          "entityId": "3d8804c7-16c6-4293-a652-1841334bca25",
+          "name": "삼성 갤럭시 버즈3 FE",
+          "models": [
+            "Claude Haiku 5.5",
+            "Naver AI Tab"
+          ],
+          "price": {
+            "min": 100000,
+            "max": 199999,
+            "modelId": "anthropic/claude-haiku-5.5",
+            "model": "Claude Haiku 5.5",
+            "quote": "갤럭시 입문용으로는 10만 원대의 버즈3 FE가 언급되어 있습니다.",
+            "needsReview": true
+          },
+          "prices": [
+            {
+              "modelId": "anthropic/claude-haiku-5.5",
+              "model": "Claude Haiku 5.5",
+              "quote": "갤럭시 입문용으로는 10만 원대의 버즈3 FE가 언급되어 있습니다.",
+              "min": 100000,
+              "max": 199999
+            }
+          ]
+        },
+        {
+          "entityId": "09e5ac70-9ee0-4d40-8b4b-efb7f4a20364",
+          "name": "소니 WF-1000XM5",
+          "models": [
+            "Claude Haiku 5.5",
+            "Google AI Overviews"
+          ],
+          "price": {
+            "min": 310000,
+            "max": 319999,
+            "modelId": "anthropic/claude-haiku-5.5",
+            "model": "Claude Haiku 5.5",
+            "quote": "10만 원 정도 아끼려면 전작 XM5도 있습니다(전작 XM5가 31만 원대로 내려왔다).",
+            "needsReview": true
+          },
+          "prices": [
+            {
+              "modelId": "anthropic/claude-haiku-5.5",
+              "model": "Claude Haiku 5.5",
+              "quote": "10만 원 정도 아끼려면 전작 XM5도 있습니다(전작 XM5가 31만 원대로 내려왔다).",
+              "min": 310000,
+              "max": 319999
+            }
+          ]
+        },
+        {
+          "entityId": "704ad0eb-e443-42f2-8102-b62ccc6e1527",
+          "name": "삼성 갤럭시 버즈 4 프로",
+          "models": [
+            "Claude Haiku 5.5",
+            "GPT-6 Luna",
+            "Google AI Overviews",
+            "Naver AI Tab",
+            "Naver AI Briefing"
+          ],
+          "price": {
+            "min": 359000,
+            "max": 359000,
+            "modelId": "openai/gpt-6-luna",
+            "model": "GPT-6 Luna",
+            "quote": "ANC·주변 소리 기능을 갖췄고, 삼성 공식 기준가는 35만 9천 원입니다.",
+            "needsReview": false
+          },
+          "prices": [
+            {
+              "modelId": "anthropic/claude-haiku-5.5",
+              "model": "Claude Haiku 5.5",
+              "quote": "30만 원대이며, 삼성 기기와의 연동이 강점입니다.",
+              "min": 300000,
+              "max": 399999
+            },
+            {
+              "modelId": "openai/gpt-6-luna",
+              "model": "GPT-6 Luna",
+              "quote": "ANC·주변 소리 기능을 갖췄고, 삼성 공식 기준가는 35만 9천 원입니다.",
+              "min": 359000,
+              "max": 359000
+            }
+          ]
+        },
+        {
+          "entityId": "28be2d3c-fa21-4db2-9608-7d94ad90fc5d",
+          "name": "소니 WF-1000XM6",
+          "models": [
+            "Claude Haiku 5.5",
+            "GPT-6 Luna",
+            "Naver AI Briefing"
+          ],
+          "price": {
+            "min": 429000,
+            "max": 429000,
+            "modelId": "openai/gpt-6-luna",
+            "model": "GPT-6 Luna",
+            "quote": "소니코리아 공식 가격은 42만 9천 원입니다.",
+            "needsReview": false
+          },
+          "prices": [
+            {
+              "modelId": "anthropic/claude-haiku-5.5",
+              "model": "Claude Haiku 5.5",
+              "quote": "국내 가격은 42만 원대로 소개되어 있습니다(노이즈캔슬링만 놓으면 소니 WF-1000XM6가 새 기준이다.",
+              "min": 420000,
+              "max": 429999
+            },
+            {
+              "modelId": "anthropic/claude-haiku-5.5",
+              "model": "Claude Haiku 5.5",
+              "quote": "42만 원대.).",
+              "min": 420000,
+              "max": 429999
+            },
+            {
+              "modelId": "openai/gpt-6-luna",
+              "model": "GPT-6 Luna",
+              "quote": "소니코리아 공식 가격은 42만 9천 원입니다.",
+              "min": 429000,
+              "max": 429000
+            }
+          ]
+        },
+        {
+          "entityId": "34f2c3df-b23c-4e5e-887f-d5d8c45401ba",
+          "name": "애플 에어팟 프로 3",
+          "models": [
+            "Claude Haiku 5.5",
+            "GPT-6 Luna",
+            "Google AI Overviews",
+            "Naver AI Tab",
+            "Naver AI Briefing"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "358ba21e-45a5-4d86-8d30-bed874fdaddd",
+          "name": "앤커 P31i",
+          "models": [
+            "Claude Haiku 5.5",
+            "Naver AI Tab"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "e7613560-1b49-4061-9d69-158a08cea520",
+          "name": "Beats Fit 프로",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "c48b8d4c-a04b-4a76-ad0a-9ccd8dddb1a4",
+          "name": "샥즈 OpenFit 2+",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "137e959a-526e-4663-b8bc-bdff18f6dfc6",
+          "name": "소니 LinkBuds Clip",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "d868c5fb-262f-4a3a-b263-2b9f50fb5680",
+          "name": "샤오미 레드미 버즈 8 라이트",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "40d556cf-af22-46d8-9072-74c16fa5962c",
+          "name": "에어팟 프로",
+          "models": [
+            "Gemini 3.5 Flash-Lite"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "07b836ae-c7c1-453f-b6fa-d2d05d6c999c",
+          "name": "갤럭시 버즈 프로",
+          "models": [
+            "Gemini 3.5 Flash-Lite"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "bf17c9e6-3a56-4490-bb78-f69db067d150",
+          "name": "앤커 사운드코어",
+          "models": [
+            "Gemini 3.5 Flash-Lite"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "d3496550-093a-446c-989a-7a2e124a4398",
+          "name": "앤커 P40i",
+          "models": [
+            "Gemini 3.5 Flash-Lite"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "46d1febb-901d-4aa0-8942-8728a5c7f6e3",
+          "name": "애플 에어팟 4 액티브 노이즈 캔슬링 모델",
+          "models": [
+            "Google AI Overviews"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "573ecdb4-0219-4bf4-a207-c9a0c52c715e",
+          "name": "애플 에어팟 5",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "06c4b1df-9109-42d5-8a16-99c69416b50c",
+          "name": "볼티움 아쿠아본x",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "f0dd3374-c248-4840-965e-a966e597d34e",
+          "name": "필립스 TAT1139",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "4636b7b2-2159-476d-93dc-caa9b99dce16",
+          "name": "QCY T13 프로 ANC",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "034bdd39-2384-4596-b4eb-b687a37135a5",
+          "name": "삼성 갤럭시 버즈온",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "56d7ed65-2836-4567-b9b0-af4f66c8a9f7",
+          "name": "앤커 사운드코어 에어로클립 2",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "bda8d19c-98da-48af-ada3-6b9acd11289c",
+          "name": "젠하이저 모멘텀 TW4",
+          "models": [
+            "Naver AI Briefing"
+          ],
+          "price": null,
+          "prices": []
+        }
+      ]
+    },
+    {
+      "slug": "keyboards",
+      "label": "기계식 키보드",
+      "question": "기계식 키보드 입문용 추천해 줘",
+      "questionSlug": "electronics-peripherals-best-general-2",
+      "products": [
+        {
+          "entityId": "583d2e4e-8159-48fe-8196-2dd2c476e72c",
+          "name": "한성컴퓨터 게이밍 유선 기계식 키보드",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": {
+            "min": 23900,
+            "max": 23900,
+            "modelId": "anthropic/claude-haiku-5.5",
+            "model": "Claude Haiku 5.5",
+            "quote": "- 한성컴퓨터 게이밍 유선 기계식 키보드: 최저가 23,900원으로 가격 부담이 가장 적은 편입니다.",
+            "needsReview": false
+          },
+          "prices": [
+            {
+              "modelId": "anthropic/claude-haiku-5.5",
+              "model": "Claude Haiku 5.5",
+              "quote": "- 한성컴퓨터 게이밍 유선 기계식 키보드: 최저가 23,900원으로 가격 부담이 가장 적은 편입니다.",
+              "min": 23900,
+              "max": 23900
+            }
+          ]
+        },
+        {
+          "entityId": "c49fa83a-e1bc-429f-b72c-f2cb4a9a7f6d",
+          "name": "앱코 축교환 레인보우 무빙 LED 기계식 키보드",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": {
+            "min": 30900,
+            "max": 30900,
+            "modelId": "anthropic/claude-haiku-5.5",
+            "model": "Claude Haiku 5.5",
+            "quote": "- 앱코 축교환 레인보우 무빙 LED 유선 키보드: 스위치를 쉽게 바꿀 수 있는 축교환 설계를 갖췄고, 최저가는 30,900원으로 확인됩니다.",
+            "needsReview": false
+          },
+          "prices": [
+            {
+              "modelId": "anthropic/claude-haiku-5.5",
+              "model": "Claude Haiku 5.5",
+              "quote": "- 앱코 축교환 레인보우 무빙 LED 유선 키보드: 스위치를 쉽게 바꿀 수 있는 축교환 설계를 갖췄고, 최저가는 30,900원으로 확인됩니다.",
+              "min": 30900,
+              "max": 30900
+            }
+          ]
+        },
+        {
+          "entityId": "1024aba8-404a-4dce-8133-2db620a907d5",
+          "name": "앱코 K560",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": {
+            "min": 30000,
+            "max": 39999,
+            "modelId": "anthropic/claude-haiku-5.5",
+            "model": "Claude Haiku 5.5",
+            "quote": "- 앱코 K560: 3만 원대 104키 구성이며, 고장 난 키만 축을 바꿀 수 있어 유지보수가 편합니다.",
+            "needsReview": true
+          },
+          "prices": [
+            {
+              "modelId": "anthropic/claude-haiku-5.5",
+              "model": "Claude Haiku 5.5",
+              "quote": "- 앱코 K560: 3만 원대 104키 구성이며, 고장 난 키만 축을 바꿀 수 있어 유지보수가 편합니다.",
+              "min": 30000,
+              "max": 39999
+            }
+          ]
+        },
+        {
+          "entityId": "c3d905fa-9f71-4828-9d92-888950a02ccd",
+          "name": "조이트론 게이밍 기계식 키보드",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": {
+            "min": 30000,
+            "max": 39999,
+            "modelId": "anthropic/claude-haiku-5.5",
+            "model": "Claude Haiku 5.5",
+            "quote": "- 조이트론 게이밍 기계식 키보드: 3만 원대 합리적인 가격에 기계식 입력을 경험하기 좋은 선택지입니다.",
+            "needsReview": true
+          },
+          "prices": [
+            {
+              "modelId": "anthropic/claude-haiku-5.5",
+              "model": "Claude Haiku 5.5",
+              "quote": "- 조이트론 게이밍 기계식 키보드: 3만 원대 합리적인 가격에 기계식 입력을 경험하기 좋은 선택지입니다.",
+              "min": 30000,
+              "max": 39999
+            }
+          ]
+        },
+        {
+          "entityId": "613c2890-90b9-4807-ab00-b3b879779ccb",
+          "name": "SPM PL87W (몽돌)",
+          "models": [
+            "GPT-6 Luna"
+          ],
+          "price": {
+            "min": 50000,
+            "max": 59999,
+            "modelId": "openai/gpt-6-luna",
+            "model": "GPT-6 Luna",
+            "quote": "5만 원대에 유·무선, 스위치 교체 기능, 한글 각인을 갖춘 텐키리스(숫자패드 없음) 모델이라 부담 없이 시작하기 좋습니다.",
+            "needsReview": true
+          },
+          "prices": [
+            {
+              "modelId": "openai/gpt-6-luna",
+              "model": "GPT-6 Luna",
+              "quote": "5만 원대에 유·무선, 스위치 교체 기능, 한글 각인을 갖춘 텐키리스(숫자패드 없음) 모델이라 부담 없이 시작하기 좋습니다.",
+              "min": 50000,
+              "max": 59999
+            },
+            {
+              "modelId": "openai/gpt-6-luna",
+              "model": "GPT-6 Luna",
+              "quote": "판매처 기준 약 5만~6만 원대예요.",
+              "min": 50000,
+              "max": 69999
+            }
+          ]
+        },
+        {
+          "entityId": "4078c025-e860-49e1-83a2-3e518b03fd30",
+          "name": "레오폴드 FC750R PD",
+          "models": [
+            "GPT-6 Luna"
+          ],
+          "price": {
+            "min": 120000,
+            "max": 129999,
+            "modelId": "openai/gpt-6-luna",
+            "model": "GPT-6 Luna",
+            "quote": "텐키리스 유선 모델로, 공식몰 표시가는 약 12만 원대예요.",
+            "needsReview": true
+          },
+          "prices": [
+            {
+              "modelId": "openai/gpt-6-luna",
+              "model": "GPT-6 Luna",
+              "quote": "텐키리스 유선 모델로, 공식몰 표시가는 약 12만 원대예요.",
+              "min": 120000,
+              "max": 129999
+            }
+          ]
+        },
+        {
+          "entityId": "57b9554e-2db4-4972-96b4-e622ea8babc2",
+          "name": "키크론 K10 프로 SE2",
+          "models": [
+            "GPT-6 Luna"
+          ],
+          "price": {
+            "min": 100000,
+            "max": 139999,
+            "modelId": "openai/gpt-6-luna",
+            "model": "GPT-6 Luna",
+            "quote": "키크론 공식몰에서 확인되는 가격은 약 10만~13만 원대입니다.",
+            "needsReview": true
+          },
+          "prices": [
+            {
+              "modelId": "openai/gpt-6-luna",
+              "model": "GPT-6 Luna",
+              "quote": "키크론 공식몰에서 확인되는 가격은 약 10만~13만 원대입니다.",
+              "min": 100000,
+              "max": 139999
+            }
+          ]
+        },
+        {
+          "entityId": "2e07b73f-3691-42e0-a112-69790685e9cb",
+          "name": "키크론 K8 프로 SE",
+          "models": [
+            "GPT-6 Luna"
+          ],
+          "price": {
+            "min": 120000,
+            "max": 149999,
+            "modelId": "openai/gpt-6-luna",
+            "model": "GPT-6 Luna",
+            "quote": "공식몰 표시가는 약 12만~14만 원대입니다.",
+            "needsReview": true
+          },
+          "prices": [
+            {
+              "modelId": "openai/gpt-6-luna",
+              "model": "GPT-6 Luna",
+              "quote": "공식몰 표시가는 약 12만~14만 원대입니다.",
+              "min": 120000,
+              "max": 149999
+            }
+          ]
+        },
+        {
+          "entityId": "95c930e5-01fd-4c37-afe3-8979c67b3b35",
+          "name": "레이니75",
+          "models": [
+            "Gemini 3.5 Flash-Lite"
+          ],
+          "price": {
+            "min": 100000,
+            "max": 199999,
+            "modelId": "google/gemini-3.5-flash-lite",
+            "model": "Gemini 3.5 Flash-Lite",
+            "quote": "* 가격대: 약 10만 원대",
+            "needsReview": true
+          },
+          "prices": [
+            {
+              "modelId": "google/gemini-3.5-flash-lite",
+              "model": "Gemini 3.5 Flash-Lite",
+              "quote": "* 가격대: 약 10만 원대",
+              "min": 100000,
+              "max": 199999
+            }
+          ]
+        },
+        {
+          "entityId": "48b74cc6-e100-4ca8-8b7a-496e4b3da6aa",
+          "name": "앱코 HACKER K660",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "60e31c20-7198-4249-87a8-1a110d2def0f",
+          "name": "AULA F108 저소음 바다축",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "9b38dbe4-0d94-4d04-8cff-407e327ddd95",
+          "name": "키크론 K2",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "aa4f033e-0e66-4e53-b92e-7d129efa7922",
+          "name": "독거미 Aula F75",
+          "models": [
+            "Gemini 3.5 Flash-Lite"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "fd8df83c-ac36-4cd3-a4c4-21e2c82fe925",
+          "name": "AULA F75 맥스",
+          "models": [
+            "Gemini 3.5 Flash-Lite"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "1a862169-e8be-4915-9d52-811781e2a2d3",
+          "name": "키크론 V1",
+          "models": [
+            "Gemini 3.5 Flash-Lite"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "2a588a15-53dd-49f5-b99f-2b1e6d536c51",
+          "name": "키크론 K10 프로",
+          "models": [
+            "Gemini 3.5 Flash-Lite"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "1f149816-dea3-431e-8993-f3dadbda1b3a",
+          "name": "로지텍 G 프로 X TKL Lightspeed",
+          "models": [
+            "Google AI Overviews"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "7d8f216c-dec0-41e3-bb2d-4aca022b987b",
+          "name": "로지텍 G413 TKL SE",
+          "models": [
+            "Google AI Overviews"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "c4e73dcb-75ff-4cb6-8932-23e8e4a465da",
+          "name": "SPM PL87C PBT",
+          "models": [
+            "Google AI Overviews"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "69edbe30-4294-472b-aa15-ec5a50394739",
+          "name": "에이투 GK5 8K",
+          "models": [
+            "Google AI Overviews"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "082622b8-7ee8-437c-bdcb-d48c7f21b2d4",
+          "name": "더키 ZERO 3087",
+          "models": [
+            "Google AI Overviews"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "51eef829-8fd5-4288-a6b2-6d130205daf9",
+          "name": "체리 MX 1.0",
+          "models": [
+            "Google AI Overviews"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "e3ae8731-b48b-4d24-a15f-32d16a44a9f9",
+          "name": "앱코 K660 ARC",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "be4e9508-020b-4daa-a7d2-a047df65246f",
+          "name": "앱코 A108K",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "967f64f9-4826-4a1c-9053-70010a6f8f50",
+          "name": "아우라 F108프로",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "2c837f50-e7ad-4005-80e3-bc5e4f3d955e",
+          "name": "에이투 AG0302",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "135ee21a-7e37-4389-ac3b-b332cd9017f0",
+          "name": "프리플로우 archon AK68",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "671e0565-81ba-4bdb-8ac1-2d8be6c4c617",
+          "name": "AULA F108 프로",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "9715c3c1-8709-4c05-9fc8-e8a7b330a3e5",
+          "name": "AULA F87 프로 keyboard",
+          "models": [
+            "Naver AI Briefing"
+          ],
+          "price": null,
+          "prices": []
+        }
+      ]
+    },
+    {
+      "slug": "laptops",
+      "label": "대학생 노트북",
+      "question": "대학생 노트북 추천해 줘",
+      "questionSlug": "electronics-computers-best-general",
+      "products": [
+        {
+          "entityId": "0282a2f5-9e2e-47ce-90b3-c76f2da991f8",
+          "name": "ASUS 비보북 Go 15",
+          "models": [
+            "Google AI Overviews"
+          ],
+          "price": {
+            "min": 460000,
+            "max": 499999,
+            "modelId": "serpapi/google-ai-overview",
+            "model": "Google AI Overviews",
+            "quote": "- ASUS 비보북 Go 15: 약 1.63kg대, 40만 원대 후반 수준으로 언급되는 입문용 모델입니다.",
+            "needsReview": true
+          },
+          "prices": [
+            {
+              "modelId": "serpapi/google-ai-overview",
+              "model": "Google AI Overviews",
+              "quote": "- ASUS 비보북 Go 15: 약 1.63kg대, 40만 원대 후반 수준으로 언급되는 입문용 모델입니다.",
+              "min": 460000,
+              "max": 499999
+            }
+          ]
+        },
+        {
+          "entityId": "118f2f53-5344-4456-8703-91492a3eb9fb",
+          "name": "레노버 아이디어패드 슬림3",
+          "models": [
+            "Claude Haiku 5.5",
+            "Gemini 3.5 Flash-Lite",
+            "Google AI Overviews"
+          ],
+          "price": {
+            "min": 560000,
+            "max": 599999,
+            "modelId": "serpapi/google-ai-overview",
+            "model": "Google AI Overviews",
+            "quote": "- 레노버 아이디어패드 Slim 3: 약 1.55kg대 무게에 50만 원대 후반대로 거론되는 가성비 모델로, 과제·웹서핑·인강 중심으로 무난합니다.",
+            "needsReview": true
+          },
+          "prices": [
+            {
+              "modelId": "anthropic/claude-haiku-5.5",
+              "model": "Claude Haiku 5.5",
+              "quote": "80만원대에 16GB 램과 고성능 CPU를 챙긴 가성비 끝판이라는 평가가 있습니다.",
+              "min": 800000,
+              "max": 899999
+            },
+            {
+              "modelId": "serpapi/google-ai-overview",
+              "model": "Google AI Overviews",
+              "quote": "- 레노버 아이디어패드 Slim 3: 약 1.55kg대 무게에 50만 원대 후반대로 거론되는 가성비 모델로, 과제·웹서핑·인강 중심으로 무난합니다.",
+              "min": 560000,
+              "max": 599999
+            }
+          ]
+        },
+        {
+          "entityId": "fecd1cf7-6fff-4560-992b-b53643623f46",
+          "name": "베이직북14",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": {
+            "min": 690000,
+            "max": 699999,
+            "modelId": "anthropic/claude-haiku-5.5",
+            "model": "Claude Haiku 5.5",
+            "quote": "69만원대, 윈도우 탑재 모델로 소개됩니다.",
+            "needsReview": true
+          },
+          "prices": [
+            {
+              "modelId": "anthropic/claude-haiku-5.5",
+              "model": "Claude Haiku 5.5",
+              "quote": "69만원대, 윈도우 탑재 모델로 소개됩니다.",
+              "min": 690000,
+              "max": 699999
+            }
+          ]
+        },
+        {
+          "entityId": "64e667de-5fda-439d-8892-944542650678",
+          "name": "삼성 갤럭시북6 프로",
+          "models": [
+            "Google AI Overviews"
+          ],
+          "price": {
+            "min": 4190000,
+            "max": 4190000,
+            "modelId": "serpapi/google-ai-overview",
+            "model": "Google AI Overviews",
+            "quote": "- 갤럭시 북6 프로: 16인치(40.6cm)급 Copilot+ PC 라인업으로, Intel Core Ultra X7 프로세서(358H)·32GB RAM·1TB SSD 구성이 확인되며 배터리 효율과 작업 여유를 중시할 때 맞습니다 (samsung.com 기준 4,190,000원 ).",
+            "needsReview": false
+          },
+          "prices": [
+            {
+              "modelId": "serpapi/google-ai-overview",
+              "model": "Google AI Overviews",
+              "quote": "- 갤럭시 북6 프로: 16인치(40.6cm)급 Copilot+ PC 라인업으로, Intel Core Ultra X7 프로세서(358H)·32GB RAM·1TB SSD 구성이 확인되며 배터리 효율과 작업 여유를 중시할 때 맞습니다 (samsung.com 기준 4,190,000원 ).",
+              "min": 4190000,
+              "max": 4190000
+            }
+          ]
+        },
+        {
+          "entityId": "5490918d-0d63-4817-bbd0-7732c38cf2da",
+          "name": "삼성 갤럭시북6 울트라",
+          "models": [
+            "Google AI Overviews"
+          ],
+          "price": {
+            "min": 7780000,
+            "max": 7780000,
+            "modelId": "serpapi/google-ai-overview",
+            "model": "Google AI Overviews",
+            "quote": "- 삼성 갤럭시북6 울트라: 16인치급에 GeForce RTX 5070·64GB RAM 등 고사양 구성을 갖춘 모델로, 3D·영상·무거운 연산이 필요한 경우에 해당합니다 (컴퓨존 기준 7,780,000원 ).",
+            "needsReview": false
+          },
+          "prices": [
+            {
+              "modelId": "serpapi/google-ai-overview",
+              "model": "Google AI Overviews",
+              "quote": "- 삼성 갤럭시북6 울트라: 16인치급에 GeForce RTX 5070·64GB RAM 등 고사양 구성을 갖춘 모델로, 3D·영상·무거운 연산이 필요한 경우에 해당합니다 (컴퓨존 기준 7,780,000원 ).",
+              "min": 7780000,
+              "max": 7780000
+            }
+          ]
+        },
+        {
+          "entityId": "cfe59b1f-d76c-4c2b-8dca-f5508a9c211c",
+          "name": "LG 그램",
+          "models": [
+            "Gemini 3.5 Flash-Lite",
+            "Naver AI Briefing"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "bb98ae55-d4d2-4a26-bf01-ab53da962a1f",
+          "name": "애플 맥북 에어 M3",
+          "models": [
+            "Gemini 3.5 Flash-Lite",
+            "Naver AI Tab"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "42431ab6-a592-41ed-b02d-d98af234026a",
+          "name": "삼성 갤럭시북4",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "d0c73d6c-5948-4d3b-bf25-fca7a5a61136",
+          "name": "LG 그램 14",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "f5ad9658-5bf9-4316-9d6f-136c0b02da1e",
+          "name": "레노버 V15 G5",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "9be7680b-0374-4644-837d-8a20cb1d8b85",
+          "name": "레노버 ThinkPad X1 Carbon",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "bf6957fa-8c48-4f81-a50c-7477cd8f5400",
+          "name": "ASUS TUF Gaming A14",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "240eac0f-651d-450a-a50d-442c7a0c501d",
+          "name": "맥북 프로 M4 프로",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "caa12470-f64f-46ad-a26d-72da0a399f6c",
+          "name": "맥북 에어 13인치",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "4ecea97f-e2d7-4a9a-9e43-78870abf76e9",
+          "name": "애플 맥북 에어 (M2 또는 M3 모델)",
+          "models": [
+            "Gemini 3.5 Flash-Lite"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "52bf5abb-d05a-4b89-b27e-d91925badabe",
+          "name": "애플 맥북 에어 M2",
+          "models": [
+            "Gemini 3.5 Flash-Lite"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "52a225e5-22b7-4918-91f8-70b9f69cd224",
+          "name": "애플 맥북 에어 M4",
+          "models": [
+            "Gemini 3.5 Flash-Lite"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "beaaf6d2-0097-40fd-bd5c-a26d771c9d1f",
+          "name": "HP OMEN",
+          "models": [
+            "Gemini 3.5 Flash-Lite"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "42ca9d3d-eb14-4420-9aa0-5d0f9667609e",
+          "name": "뉴 갤럭시북6",
+          "models": [
+            "GPT-6 Luna"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "a3293083-9bd8-4d06-a384-99b1ff2c434a",
+          "name": "LG 그램 AI 2026",
+          "models": [
+            "GPT-6 Luna"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "02e8afdc-17da-4fd0-80da-1ccb3d5eb956",
+          "name": "애플 맥북 에어 13/15인치 (M3/M4)",
+          "models": [
+            "GPT-6 Luna"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "a221d70e-d1d1-4ac5-8e93-0b6991688942",
+          "name": "베이직스 노트북 베이직북 16인치 사무용 업무용 대학생 인강용 가벼운 16GB 512GB",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "396f910c-a545-48e8-b34f-a11cb0334bc5",
+          "name": "LG전자 그램북 14인치",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "53344b78-ac2f-4f2e-aa6d-8fba7ee58b5b",
+          "name": "갤럭시북5",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "6df4e39c-a81b-4855-9a35-55034b6e572e",
+          "name": "LG 그램 16 올데이",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "d0aff07b-2510-4e50-8d13-0695c450d191",
+          "name": "ASUS TUF Gaming A18",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "56fe2311-9bd5-4f71-81db-76e57755ec50",
+          "name": "베이직스 베이직북16 프로",
+          "models": [
+            "Naver AI Briefing"
+          ],
+          "price": null,
+          "prices": []
+        }
+      ]
+    },
+    {
+      "slug": "tablets",
+      "label": "태블릿",
+      "question": "가성비 좋은 태블릿 추천해 줘",
+      "questionSlug": "electronics-phones-best-general-6",
+      "products": [
+        {
+          "entityId": "9c73500b-08d8-43a7-8da0-f626c74e095c",
+          "name": "아이뮤즈 뮤패드 L101",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": {
+            "min": 80000,
+            "max": 89999,
+            "modelId": "anthropic/claude-haiku-5.5",
+            "model": "Claude Haiku 5.5",
+            "quote": "- 아이뮤즈 뮤패드 L101: 8만 원대의 부담 없는 가격대로 유튜브 웹서핑과 인강에 특화된 10인치 모델입니다.",
+            "needsReview": true
+          },
+          "prices": [
+            {
+              "modelId": "anthropic/claude-haiku-5.5",
+              "model": "Claude Haiku 5.5",
+              "quote": "- 아이뮤즈 뮤패드 L101: 8만 원대의 부담 없는 가격대로 유튜브 웹서핑과 인강에 특화된 10인치 모델입니다.",
+              "min": 80000,
+              "max": 89999
+            }
+          ]
+        },
+        {
+          "entityId": "1653a379-9d16-44f2-ad4c-6bacad89facb",
+          "name": "레노버 샤오신패드 11",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": {
+            "min": 152100,
+            "max": 152100,
+            "modelId": "serpapi/naver-ai-mode",
+            "model": "Naver AI Tab",
+            "quote": "| 레노버 샤오신패드 11 | 11인치 | 8GB / 256GB | 152,100원 |",
+            "needsReview": false
+          },
+          "prices": [
+            {
+              "modelId": "serpapi/naver-ai-mode",
+              "model": "Naver AI Tab",
+              "quote": "11인치 화면과 8GB 램, 256GB 저장공간을 갖췄고, 검색된 가격은 15만 원대입니다.",
+              "min": 150000,
+              "max": 159999
+            },
+            {
+              "modelId": "serpapi/naver-ai-mode",
+              "model": "Naver AI Tab",
+              "quote": "| 레노버 샤오신패드 11 | 11인치 | 8GB / 256GB | 152,100원 |",
+              "min": 152100,
+              "max": 152100
+            }
+          ]
+        },
+        {
+          "entityId": "e5986e47-5264-43f8-8601-bf56df5c54f0",
+          "name": "미라클탭 10.1인치",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": {
+            "min": 150000,
+            "max": 159999,
+            "modelId": "anthropic/claude-haiku-5.5",
+            "model": "Claude Haiku 5.5",
+            "quote": "15만원대 가격입니다.",
+            "needsReview": true
+          },
+          "prices": [
+            {
+              "modelId": "anthropic/claude-haiku-5.5",
+              "model": "Claude Haiku 5.5",
+              "quote": "15만원대 가격입니다.",
+              "min": 150000,
+              "max": 159999
+            }
+          ]
+        },
+        {
+          "entityId": "6cad7f13-9305-4aa1-b234-cd7944fd6ee7",
+          "name": "삼성전자 갤럭시탭 A11",
+          "models": [
+            "Naver AI Briefing"
+          ],
+          "price": {
+            "min": 177030,
+            "max": 177030,
+            "modelId": "serpapi/naver-ai-overview",
+            "model": "Naver AI Briefing",
+            "quote": "*   50만 원 이하대에서는 삼성전자 갤럭시탭 A11(177,030원)이나 레노버 샤오신패드 프로 13(359,900원) 등이 휴대성이나 성능 면에서 추천됩니다.[2]",
+            "needsReview": false
+          },
+          "prices": [
+            {
+              "modelId": "serpapi/naver-ai-overview",
+              "model": "Naver AI Briefing",
+              "quote": "*   50만 원 이하대에서는 삼성전자 갤럭시탭 A11(177,030원)이나 레노버 샤오신패드 프로 13(359,900원) 등이 휴대성이나 성능 면에서 추천됩니다.[2]",
+              "min": 177030,
+              "max": 177030
+            }
+          ]
+        },
+        {
+          "entityId": "ee5e0736-46a2-499e-ad46-a578a5bc5f8a",
+          "name": "베이직탭 에어 태블릿pc",
+          "models": [
+            "Naver AI Tab",
+            "Naver AI Briefing"
+          ],
+          "price": {
+            "min": 198000,
+            "max": 198000,
+            "modelId": "serpapi/naver-ai-mode",
+            "model": "Naver AI Tab",
+            "quote": "| 베이직스 베이직탭Air | 10.1인치 | 4GB / 64GB | 198,000원 |",
+            "needsReview": false
+          },
+          "prices": [
+            {
+              "modelId": "serpapi/naver-ai-mode",
+              "model": "Naver AI Tab",
+              "quote": "| 베이직스 베이직탭Air | 10.1인치 | 4GB / 64GB | 198,000원 |",
+              "min": 198000,
+              "max": 198000
+            }
+          ]
+        },
+        {
+          "entityId": "098ce88e-7bd1-47f9-8728-109d7dca8b8c",
+          "name": "아이뮤즈 뮤패드 K8",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": {
+            "min": 238000,
+            "max": 238000,
+            "modelId": "serpapi/naver-ai-mode",
+            "model": "Naver AI Tab",
+            "quote": "| 아이뮤즈 뮤패드 K8 | 8.4인치 | 8GB / 128GB | 238,000원 |",
+            "needsReview": false
+          },
+          "prices": [
+            {
+              "modelId": "serpapi/naver-ai-mode",
+              "model": "Naver AI Tab",
+              "quote": "| 아이뮤즈 뮤패드 K8 | 8.4인치 | 8GB / 128GB | 238,000원 |",
+              "min": 238000,
+              "max": 238000
+            }
+          ]
+        },
+        {
+          "entityId": "82079f02-9ed3-4996-9a28-c2d9d9b4da02",
+          "name": "갤럭시탭 A9",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": {
+            "min": 242000,
+            "max": 242000,
+            "modelId": "serpapi/naver-ai-mode",
+            "model": "Naver AI Tab",
+            "quote": "| 삼성 갤럭시탭 A9 | 8.7인치 | 64GB | 242,000원 |",
+            "needsReview": false
+          },
+          "prices": [
+            {
+              "modelId": "serpapi/naver-ai-mode",
+              "model": "Naver AI Tab",
+              "quote": "| 삼성 갤럭시탭 A9 | 8.7인치 | 64GB | 242,000원 |",
+              "min": 242000,
+              "max": 242000
+            }
+          ]
+        },
+        {
+          "entityId": "e2364d08-d18e-48a2-87fc-dcac01610e53",
+          "name": "베이직스 베이직탭맥스",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": {
+            "min": 248000,
+            "max": 248000,
+            "modelId": "serpapi/naver-ai-mode",
+            "model": "Naver AI Tab",
+            "quote": "| 베이직스 베이직탭MAX | 12인치 | 4GB / 64GB | 248,000원 |",
+            "needsReview": false
+          },
+          "prices": [
+            {
+              "modelId": "serpapi/naver-ai-mode",
+              "model": "Naver AI Tab",
+              "quote": "| 베이직스 베이직탭MAX | 12인치 | 4GB / 64GB | 248,000원 |",
+              "min": 248000,
+              "max": 248000
+            }
+          ]
+        },
+        {
+          "entityId": "aec073bc-3176-4fd4-8478-c1d0b4bb45a7",
+          "name": "삼성 갤럭시탭 A9 플러스",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": {
+            "min": 300000,
+            "max": 300000,
+            "modelId": "anthropic/claude-haiku-5.5",
+            "model": "Claude Haiku 5.5",
+            "quote": "- 삼성 갤럭시탭 A9 플러스: 30만 원에 120Hz 지원 로켓배송 제품입니다.",
+            "needsReview": false
+          },
+          "prices": [
+            {
+              "modelId": "anthropic/claude-haiku-5.5",
+              "model": "Claude Haiku 5.5",
+              "quote": "- 삼성 갤럭시탭 A9 플러스: 30만 원에 120Hz 지원 로켓배송 제품입니다.",
+              "min": 300000,
+              "max": 300000
+            }
+          ]
+        },
+        {
+          "entityId": "d6e86dda-258d-401c-b2a3-a4fdd129db3a",
+          "name": "레노버 샤오신 패드 프로 13",
+          "models": [
+            "Google AI Overviews",
+            "Naver AI Briefing"
+          ],
+          "price": {
+            "min": 359900,
+            "max": 359900,
+            "modelId": "serpapi/naver-ai-overview",
+            "model": "Naver AI Briefing",
+            "quote": "*   50만 원 이하대에서는 삼성전자 갤럭시탭 A11(177,030원)이나 레노버 샤오신패드 프로 13(359,900원) 등이 휴대성이나 성능 면에서 추천됩니다.[2]",
+            "needsReview": false
+          },
+          "prices": [
+            {
+              "modelId": "serpapi/google-ai-overview",
+              "model": "Google AI Overviews",
+              "quote": "해외 직구 8GB/128GB 기준 30만 원대 중반부터 형성되는 편입니다.",
+              "min": 330000,
+              "max": 369999
+            },
+            {
+              "modelId": "serpapi/naver-ai-overview",
+              "model": "Naver AI Briefing",
+              "quote": "*   50만 원 이하대에서는 삼성전자 갤럭시탭 A11(177,030원)이나 레노버 샤오신패드 프로 13(359,900원) 등이 휴대성이나 성능 면에서 추천됩니다.[2]",
+              "min": 359900,
+              "max": 359900
+            }
+          ]
+        },
+        {
+          "entityId": "9c2d6c42-5e07-4cd1-95e6-0a85dbce5648",
+          "name": "갤럭시 탭 A11+ Wi‑Fi 128GB",
+          "models": [
+            "GPT-6 Luna"
+          ],
+          "price": {
+            "min": 449900,
+            "max": 449900,
+            "modelId": "openai/gpt-6-luna",
+            "model": "GPT-6 Luna",
+            "quote": "영상·웹서핑·인강용으로 무난하고, 삼성닷컴 기준 가격은 44만 9,900원입니다.",
+            "needsReview": false
+          },
+          "prices": [
+            {
+              "modelId": "openai/gpt-6-luna",
+              "model": "GPT-6 Luna",
+              "quote": "영상·웹서핑·인강용으로 무난하고, 삼성닷컴 기준 가격은 44만 9,900원입니다.",
+              "min": 449900,
+              "max": 449900
+            }
+          ]
+        },
+        {
+          "entityId": "90c1e894-c123-40cb-9dee-eddc9e2ef906",
+          "name": "레노버 리전 Y700 (4th Gen)",
+          "models": [
+            "Google AI Overviews"
+          ],
+          "price": {
+            "min": 600000,
+            "max": 699999,
+            "modelId": "serpapi/google-ai-overview",
+            "model": "Google AI Overviews",
+            "quote": "340g대 무게로 휴대성이 좋고, 해외구매 기준 60만 원대 안팎에서 거론됩니다.",
+            "needsReview": true
+          },
+          "prices": [
+            {
+              "modelId": "serpapi/google-ai-overview",
+              "model": "Google AI Overviews",
+              "quote": "340g대 무게로 휴대성이 좋고, 해외구매 기준 60만 원대 안팎에서 거론됩니다.",
+              "min": 600000,
+              "max": 699999
+            }
+          ]
+        },
+        {
+          "entityId": "552a203b-21e1-46c6-a7ee-027a08982d2c",
+          "name": "갤럭시탭 S10 FE",
+          "models": [
+            "Claude Haiku 5.5",
+            "Gemini 3.5 Flash-Lite",
+            "GPT-6 Luna",
+            "Google AI Overviews",
+            "Naver AI Tab",
+            "Naver AI Briefing"
+          ],
+          "price": {
+            "min": 708890,
+            "max": 708890,
+            "modelId": "anthropic/claude-haiku-5.5",
+            "model": "Claude Haiku 5.5",
+            "quote": "다만 한 리뷰에서는 가격이 70만 원대(708,890원)로 표기되어 있어, 실제 구매가는 꼭 확인하세요.",
+            "needsReview": false
+          },
+          "prices": [
+            {
+              "modelId": "anthropic/claude-haiku-5.5",
+              "model": "Claude Haiku 5.5",
+              "quote": "다만 한 리뷰에서는 가격이 70만 원대(708,890원)로 표기되어 있어, 실제 구매가는 꼭 확인하세요.",
+              "min": 700000,
+              "max": 799999
+            },
+            {
+              "modelId": "anthropic/claude-haiku-5.5",
+              "model": "Claude Haiku 5.5",
+              "quote": "다만 한 리뷰에서는 가격이 70만 원대(708,890원)로 표기되어 있어, 실제 구매가는 꼭 확인하세요.",
+              "min": 708890,
+              "max": 708890
+            },
+            {
+              "modelId": "serpapi/google-ai-overview",
+              "model": "Google AI Overviews",
+              "quote": "10.9인치 90Hz 화면과 엑시노스 1580, microSD 확장을 지원하며, 출시가 기준 69만 원대부터 시작해 프로모션이나 오픈마켓 할인가에 따라 체감가가 달라집니다.",
+              "min": 690000,
+              "max": 699999
+            },
+            {
+              "modelId": "serpapi/naver-ai-mode",
+              "model": "Naver AI Tab",
+              "quote": "| 삼성 갤럭시탭 S10 FE | 10.9인치 | 8GB / 128GB | 724,000원 |",
+              "min": 724000,
+              "max": 724000
+            }
+          ]
+        },
+        {
+          "entityId": "c4fe38b0-c743-4663-95a3-3fd5f66412c3",
+          "name": "아이패드 11",
+          "models": [
+            "Gemini 3.5 Flash-Lite",
+            "GPT-6 Luna",
+            "Google AI Overviews"
+          ],
+          "price": {
+            "min": 749000,
+            "max": 749000,
+            "modelId": "openai/gpt-6-luna",
+            "model": "GPT-6 Luna",
+            "quote": "- 아이폰·맥을 쓰거나 앱 성능을 우선: iPad 11(A16) — 애플 공식가 74만 9천 원부터예요.",
+            "needsReview": true
+          },
+          "prices": [
+            {
+              "modelId": "openai/gpt-6-luna",
+              "model": "GPT-6 Luna",
+              "quote": "- 아이폰·맥을 쓰거나 앱 성능을 우선: iPad 11(A16) — 애플 공식가 74만 9천 원부터예요.",
+              "min": 749000,
+              "max": 749000
+            },
+            {
+              "modelId": "serpapi/google-ai-overview",
+              "model": "Google AI Overviews",
+              "quote": "11인치 Liquid Retina 디스플레이와 기본 128GB 구성으로, 한국 출고가는 Wi-Fi 128GB 기준 52만 9,000원부터 시작합니다.",
+              "min": 529000,
+              "max": 529000
+            }
+          ]
+        },
+        {
+          "entityId": "f99c8826-10df-4b8c-a56b-2d298843f38d",
+          "name": "A11 플러스",
+          "models": [
+            "Naver AI Tab",
+            "Naver AI Briefing"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "94346cb5-5ddc-43c8-8801-65ed72938edd",
+          "name": "샤오미 Redmi Pad 2",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "6c2fc6df-d173-44d8-953d-f1b1d5ab457c",
+          "name": "레노버 탭 원 8.7",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "01a0a5c6-63a5-4a92-a08e-c6d2fd850b0f",
+          "name": "아이뮤즈 뮤패드 K11",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "5ad15b4d-fef4-41cb-9628-5053bb61283b",
+          "name": "레노버 샤오신패드",
+          "models": [
+            "Gemini 3.5 Flash-Lite"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "de834427-e94c-485d-bdac-bb412f9f959f",
+          "name": "샤오신패드 프로",
+          "models": [
+            "Gemini 3.5 Flash-Lite"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "7084f54c-4ef2-4586-801d-d1958d96dd74",
+          "name": "레노버 아이디어탭 11",
+          "models": [
+            "Gemini 3.5 Flash-Lite"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "283a5054-e449-4090-b71e-95d2034a0428",
+          "name": "아이패드 기본형",
+          "models": [
+            "Gemini 3.5 Flash-Lite"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "20019734-de07-423d-875a-9e855580c94b",
+          "name": "뮤패드 Go M1",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "8aee4f7b-9a8c-4760-8def-f47992d815f9",
+          "name": "갤럭시 탭 S10 라이트",
+          "models": [
+            "Naver AI Briefing"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "e09a8a35-47a8-4132-b3bf-4c3d0ea4e487",
+          "name": "샤오미 패드8",
+          "models": [
+            "Naver AI Briefing"
+          ],
+          "price": null,
+          "prices": []
+        }
+      ]
+    },
+    {
+      "slug": "coffee-machines",
+      "label": "캡슐 커피머신",
+      "question": "캡슐값 부담 적은 캡슐 커피머신 추천해 줘",
+      "questionSlug": "home-coffee-machines-transactional-capsule",
+      "products": [
+        {
+          "entityId": "447b915c-f042-4275-951a-5d6c60ba799d",
+          "name": "네스카페 돌체구스토 지니오S",
+          "models": [
+            "Claude Haiku 5.5",
+            "Gemini 3.5 Flash-Lite",
+            "Naver AI Tab"
+          ],
+          "price": {
+            "min": 76000,
+            "max": 76000,
+            "modelId": "serpapi/naver-ai-mode",
+            "model": "Naver AI Tab",
+            "quote": "| 돌체구스토 지니오S 베이직 | 76,000원 | 확인 불가 |",
+            "needsReview": false
+          },
+          "prices": [
+            {
+              "modelId": "anthropic/claude-haiku-5.5",
+              "model": "Claude Haiku 5.5",
+              "quote": "- 본체 가격이 6만 원대라 진입 비용이 낮습니다.",
+              "min": 60000,
+              "max": 69999
+            },
+            {
+              "modelId": "serpapi/naver-ai-mode",
+              "model": "Naver AI Tab",
+              "quote": "| 돌체구스토 지니오S 베이직 | 76,000원 | 확인 불가 |",
+              "min": 76000,
+              "max": 76000
+            }
+          ]
+        },
+        {
+          "entityId": "29b7b10e-1b3d-40c5-8eea-3aff40d44906",
+          "name": "네스프레소 버츄오 팝",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": {
+            "min": 89000,
+            "max": 89000,
+            "modelId": "serpapi/naver-ai-mode",
+            "model": "Naver AI Tab",
+            "quote": "| 네스프레소 버츄오 팝 | 89,000원 | 확인 불가 |",
+            "needsReview": false
+          },
+          "prices": [
+            {
+              "modelId": "serpapi/naver-ai-mode",
+              "model": "Naver AI Tab",
+              "quote": "| 네스프레소 버츄오 팝 | 89,000원 | 확인 불가 |",
+              "min": 89000,
+              "max": 89000
+            }
+          ]
+        },
+        {
+          "entityId": "a7d8c0df-072b-4a91-a313-c44054fc3373",
+          "name": "네스카페 돌체 구스토 지니오 S 플러스",
+          "models": [
+            "Gemini 3.5 Flash-Lite",
+            "GPT-6 Luna"
+          ],
+          "price": {
+            "min": 99000,
+            "max": 99000,
+            "modelId": "openai/gpt-6-luna",
+            "model": "GPT-6 Luna",
+            "quote": "현재 공식몰 가격은 99,000원이고, 캡슐 가격도 네스프레소보다 개당 낮은 편이라는 비교가 있습니다.",
+            "needsReview": false
+          },
+          "prices": [
+            {
+              "modelId": "openai/gpt-6-luna",
+              "model": "GPT-6 Luna",
+              "quote": "현재 공식몰 가격은 99,000원이고, 캡슐 가격도 네스프레소보다 개당 낮은 편이라는 비교가 있습니다.",
+              "min": 99000,
+              "max": 99000
+            }
+          ]
+        },
+        {
+          "entityId": "6b4ccb61-5c32-41c9-b14a-406a321da70a",
+          "name": "카누 바리스타 페블",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": {
+            "min": 99000,
+            "max": 99000,
+            "modelId": "serpapi/naver-ai-mode",
+            "model": "Naver AI Tab",
+            "quote": "| 카누 바리스타 페블 | 99,000원 | 확인 불가 |",
+            "needsReview": false
+          },
+          "prices": [
+            {
+              "modelId": "serpapi/naver-ai-mode",
+              "model": "Naver AI Tab",
+              "quote": "| 카누 바리스타 페블 | 99,000원 | 확인 불가 |",
+              "min": 99000,
+              "max": 99000
+            }
+          ]
+        },
+        {
+          "entityId": "132ae9c2-189a-4478-b9f1-8301016af097",
+          "name": "카누 바리스타 브리즈",
+          "models": [
+            "Naver AI Tab"
+          ],
+          "price": {
+            "min": 119000,
+            "max": 119000,
+            "modelId": "serpapi/naver-ai-mode",
+            "model": "Naver AI Tab",
+            "quote": "| 카누 바리스타 브리즈 | 119,000원 | 확인 불가 |",
+            "needsReview": false
+          },
+          "prices": [
+            {
+              "modelId": "serpapi/naver-ai-mode",
+              "model": "Naver AI Tab",
+              "quote": "| 카누 바리스타 브리즈 | 119,000원 | 확인 불가 |",
+              "min": 119000,
+              "max": 119000
+            }
+          ]
+        },
+        {
+          "entityId": "0621d871-9159-44b9-8cfe-7b11d27c643e",
+          "name": "네스프레소 에센자 미니",
+          "models": [
+            "Claude Haiku 5.5",
+            "Gemini 3.5 Flash-Lite",
+            "Google AI Overviews"
+          ],
+          "price": {
+            "min": 130000,
+            "max": 169999,
+            "modelId": "anthropic/claude-haiku-5.5",
+            "model": "Claude Haiku 5.5",
+            "quote": "- 본체 가격은 10만 원대 중반이 일반적이라 초기 비용은 돌체구스토보다 높습니다.",
+            "needsReview": true
+          },
+          "prices": [
+            {
+              "modelId": "anthropic/claude-haiku-5.5",
+              "model": "Claude Haiku 5.5",
+              "quote": "- 본체 가격은 10만 원대 중반이 일반적이라 초기 비용은 돌체구스토보다 높습니다.",
+              "min": 130000,
+              "max": 169999
+            }
+          ]
+        },
+        {
+          "entityId": "d0aab590-02c2-4702-9211-74d333bc6f91",
+          "name": "CASABREWS CM7036E",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "cf4363c7-6bc7-4c31-b017-200b09778f12",
+          "name": "라바짜 블루",
+          "models": [
+            "Claude Haiku 5.5"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "a45043ea-b517-4dbe-a159-09751f53d055",
+          "name": "네스프레소 이니시아",
+          "models": [
+            "Google AI Overviews"
+          ],
+          "price": null,
+          "prices": []
+        },
+        {
+          "entityId": "13dbd4b2-ca8f-4aa5-9a79-56c498776023",
+          "name": "네스프레소 CitiZ",
+          "models": [
+            "Google AI Overviews"
+          ],
+          "price": null,
+          "prices": []
+        }
+      ]
+    }
+  ]
+}

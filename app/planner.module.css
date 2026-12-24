@@ -1,0 +1,186 @@
+/* 휴대폰: 찾기, 달력, 근무 조건 순서. 넓은 화면에서는 달력이 오른쪽을 다 쓴다 */
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.result {
+  padding: 16px 14px 20px;
+  scroll-margin: 12px;
+}
+
+.result:focus-visible {
+  outline: 3px solid var(--pen);
+  outline-offset: -3px;
+}
+
+.month {
+  border-top: 1px solid var(--rule);
+}
+
+.small + .name {
+  margin-top: 12px;
+}
+
+.name {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.small {
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.ask {
+  margin: 6px 0 12px;
+}
+
+.count {
+  margin-top: 10px;
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.055em;
+  color: var(--red);
+}
+
+.when {
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.when[data-pending="true"] {
+  visibility: hidden;
+}
+
+.decide {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 6px;
+  border: 2px solid var(--print);
+  background: var(--print);
+  color: var(--paper);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.decide:hover {
+  border-color: var(--pen);
+  background: var(--pen);
+}
+
+.goal {
+  margin: 12px 0 -14px;
+}
+
+.goal a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+}
+
+.listHead {
+  padding: 18px 14px 12px;
+  border-top: 2px solid var(--pen);
+}
+
+.listHead h2 {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.listHead p {
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.other {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+  padding: 10px 14px 10px 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  background: transparent;
+  text-align: left;
+  line-height: 1.45;
+}
+
+.other:hover {
+  background: var(--tint);
+}
+
+.other:focus-visible {
+  outline-offset: -3px;
+}
+
+.otherCount {
+  grid-row: span 2;
+  padding: 0 6px 0 14px;
+  color: var(--red);
+  font-size: 16px;
+}
+
+.otherSaid {
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.links {
+  min-width: 0;
+  padding: 12px 14px 4px 0;
+}
+
+@media (min-width: 860px) {
+  .body {
+    grid-template-columns: minmax(0, 390px) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    border-top: 2px solid var(--pen);
+  }
+
+  .month {
+    grid-area: 1 / 2 / span 2;
+    padding-top: 14px;
+    border-top: 0;
+    border-left: 1px solid var(--rule);
+  }
+
+  .result {
+    padding: 22px 24px 26px;
+  }
+
+  .count {
+    font-size: 60px;
+  }
+
+  .listHead {
+    padding: 24px 24px 12px;
+  }
+
+  .other {
+    grid-template-columns: 112px minmax(0, 2fr) minmax(0, 3fr);
+    min-height: 52px;
+    padding-right: 24px;
+  }
+
+  .otherCount {
+    grid-row: auto;
+    padding-left: 24px;
+    font-size: 17px;
+  }
+
+  .links {
+    padding-inline: 0 24px;
+  }
+}
