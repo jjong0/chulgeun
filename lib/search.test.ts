@@ -93,6 +93,13 @@ test("검색어를 다듬고, 함께 추천된 제품으로 바꾸고, 깨진 �
   const own = ownLookup("가방");
   const swapped = swapTo({ ...own, others: [{ ...own.product, entityId: "b", name: "지갑" }] }, "b");
   assert.deepEqual([swapped.product.name, swapped.others.map((p) => p.name)], ["지갑", ["가방"]]);
+  // 바꾼 제품의 출처는 그 가격이 나온 질문뿐이고, 돌아오면 처음 질문들이 되살아난다
+  const [q1, q2] = [{ text: "1", slug: "1" }, { text: "2", slug: "2" }];
+  const there = swapTo({ ...own, questions: [q1, q2], othersFrom: q1, others: [{ ...own.product, entityId: "b" }] }, "b");
+  assert.deepEqual(there.questions, [q1]);
+  assert.deepEqual(parseLookup(JSON.stringify(there)), there);
+  assert.deepEqual(swapTo(there, own.product.entityId).questions, [q1, q2]);
+  assert.equal(parseLookup(JSON.stringify({ ...there, origin: null })), null);
   for (const raw of [null, "{", "[]", '{"product":{}}', '{"product":null}']) assert.equal(parseLookup(raw), null);
 });
 

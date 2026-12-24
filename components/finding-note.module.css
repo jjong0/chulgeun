@@ -1,0 +1,96 @@
+.finding {
+  padding: 20px 14px 18px;
+  border-top: 2px solid var(--pen);
+}
+
+.head h2 {
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+
+.head p {
+  margin-top: 4px;
+}
+
+.head p,
+.said {
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.rows {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.count {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--red);
+}
+
+.name {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* 출근 한 번에 도장 하나. 마지막은 사는 날 */
+.stamps {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.stamps i {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+}
+
+.stamps i:last-child {
+  background: var(--red);
+}
+
+.all {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+@media (min-width: 860px) {
+  .finding {
+    padding: 28px 24px 22px;
+  }
+
+  .head h2 {
+    font-size: 26px;
+  }
+
+  .rows li {
+    grid-template-columns: 112px minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+  }
+
+  .stamps {
+    grid-column: auto;
+    margin-top: 0;
+  }
+}

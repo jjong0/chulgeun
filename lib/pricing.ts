@@ -11,6 +11,7 @@ export type Product = {
 export type Item = { slug: string; label: string; question: string; questionSlug: string; products: Product[] };
 
 export type Question = { text: string; slug: string };
+export const questionUrl = (slug: string) => `https://www.genrank.com/ko-kr/q/${slug}`;
 
 /** 화면에서 세고 있는 제품 하나와 그 근거 */
 export type Lookup = {
@@ -19,6 +20,7 @@ export type Lookup = {
   othersFrom: Question | null;
   questions: Question[]; // 가격과 추천이 나온 질문
   weekStart: string; // 직접 넣은 제품이면 빈 문자열
+  origin?: { id: string; questions: Question[] }; // 다른 제품으로 바꾸기 전에 검색한 제품
 };
 
 /** 제품 id별로 사용자가 직접 넣은 가격 */
@@ -74,11 +76,13 @@ export const ownLookup = (name: string): Lookup => ({
   weekStart: "",
 });
 
-/** 함께 추천된 제품으로 바꾼다. 보던 제품은 목록으로 간다. */
+/** 함께 추천된 제품으로 바꾼다. 보던 제품은 목록으로 가고, 출처는 바꾼 제품의 가격이 나온 질문이 된다. */
 export function swapTo(lookup: Lookup, id: string): Lookup {
   const next = lookup.others.find((p) => p.entityId === id);
   if (!next) return lookup;
-  return { ...lookup, product: next, others: [lookup.product, ...lookup.others.filter((p) => p !== next)] };
+  const origin = lookup.origin ?? { id: lookup.product.entityId, questions: lookup.questions };
+  const questions = id === origin.id ? origin.questions : lookup.othersFrom ? [lookup.othersFrom] : lookup.questions;
+  return { ...lookup, origin, questions, product: next, others: [lookup.product, ...lookup.others.filter((p) => p !== next)] };
 }
 
 const isText = (v: unknown): v is string => typeof v === "string";
@@ -92,7 +96,7 @@ export function parseLookup(raw: string | null): Lookup | null {
   try {
     const l = JSON.parse(raw ?? "null") as Lookup | null;
     const ok =
-      isProduct(l?.product ?? null) && Array.isArray(l?.others) && l!.others.every(isProduct) && Array.isArray(l?.questions) && l!.questions.every(isQuestion) && (l!.othersFrom === null || isQuestion(l!.othersFrom)) && isText(l?.weekStart);
+      isProduct(l?.product ?? null) && Array.isArray(l?.others) && l!.others.every(isProduct) && Array.isArray(l?.questions) && l!.questions.every(isQuestion) && (l!.othersFrom === null || isQuestion(l!.othersFrom)) && isText(l?.weekStart) && (l!.origin === undefined || (isText(l!.origin?.id) && Array.isArray(l!.origin.questions) && l!.origin.questions.every(isQuestion)));
     return ok ? l : null;
   } catch {
     return null;

@@ -3,13 +3,14 @@
 import { useId, useState, type FormEvent } from "react";
 import { priceText, won } from "@/lib/format";
 import { MAX_PRICE } from "@/lib/plan";
-import { disagrees, type Price, type Product } from "@/lib/pricing";
+import { disagrees, type Price, type Product, type Question } from "@/lib/pricing";
+import { SourceQuestions } from "./source-note";
 import styles from "./price-details.module.css";
 
-type Props = { product: Product; price: Price | null; onSave: (won: number | null) => void };
+type Props = { product: Product; price: Price | null; questions: Question[]; weekStart: string; onSave: (won: number | null) => void };
 
 /** AI가 가격을 말한 문장과 가격 고치기. 접어 둔다. */
-export function PriceDetails({ product, price, onSave }: Props) {
+export function PriceDetails({ product, price, questions, weekStart, onSave }: Props) {
   return (
     <details className={styles.details}>
       <summary>{product.prices.length > 0 ? "가격 근거 보고 고치기" : "가격 고치기"}</summary>
@@ -22,12 +23,18 @@ export function PriceDetails({ product, price, onSave }: Props) {
           </figcaption>
         </figure>
       ))}
+      {/* 내가 본 가격을 넣으면 가격 옆 링크가 사라지므로 AI가 한 말 밑에 단다 */}
+      {price?.mine && product.prices.length > 0 && (
+        <p className={styles.source}>
+          <SourceQuestions questions={questions} weekStart={weekStart} />
+        </p>
+      )}
       <PriceForm product={product} price={price} onSave={onSave} />
     </details>
   );
 }
 
-export function PriceForm({ product, price, onSave }: Omit<Props, "product"> & { product: Pick<Product, "name"> & { price: unknown } }) {
+export function PriceForm({ product, price, onSave }: Pick<Props, "price" | "onSave"> & { product: Pick<Product, "name"> & { price: unknown } }) {
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const id = useId();

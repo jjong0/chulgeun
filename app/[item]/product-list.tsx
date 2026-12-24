@@ -1,13 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { DayLeaf } from "@/components/day-leaf";
 import { PriceDetails, PriceForm } from "@/components/price-details";
 import { goalStore, keptStore, planStore, priceStore, stillToday, useToday } from "@/lib/browser-store";
 import { addDays, priceText } from "@/lib/format";
 import { choose } from "@/lib/goal";
-import { countOf, countText, priceOf, withPrice, type Item, type Product } from "@/lib/pricing";
+import { countOf, countText, priceOf, questionUrl, withPrice, type Item, type Product } from "@/lib/pricing";
 import { countShifts, weekHours, type Result } from "@/lib/shifts";
 import styles from "./product-list.module.css";
 
@@ -69,9 +69,9 @@ export function ProductList({ item, weekStart }: { item: Item; weekStart: string
                   {result.kind === "ok" && <p className={styles.count}>{countText(price, result)} 출근</p>}
                   <h3>{product.name}</h3>
                   <p>
-                    <strong>{priceText(price)}</strong> <span className={styles.small}>{price.mine ? "내가 본 가격" : `${product.price?.model} 답변`}</span>
+                    <strong>{priceText(price)}</strong> {price.mine ? <span className={styles.small}>내가 본 가격</span> : <SourceLink item={item} product={product}>{product.price?.model} 답변</SourceLink>}
                   </p>
-                  <PriceDetails product={product} price={price} onSave={(won) => savePrice(product, won)} />
+                  <PriceDetails product={product} price={price} questions={[{ text: item.question, slug: item.questionSlug }]} weekStart={weekStart} onSave={(won) => savePrice(product, won)} />
                 </div>
                 <button
                   type="button"
@@ -99,7 +99,9 @@ export function ProductList({ item, weekStart }: { item: Item; weekStart: string
               <li key={product.entityId} className={styles.unpriced}>
                 <div>
                   <h3>{product.name}</h3>
-                  <p className={styles.small}>{product.models.length > 1 ? `AI ${product.models.length}곳이 추천` : `${product.models[0]} 추천`}</p>
+                  <p>
+                    <SourceLink item={item} product={product}>{product.models.length > 1 ? `AI ${product.models.length}곳이 추천` : `${product.models[0]} 추천`}</SourceLink>
+                  </p>
                 </div>
                 <PriceForm product={product} price={null} onSave={(won) => savePrice(product, won)} />
               </li>
@@ -113,6 +115,16 @@ export function ProductList({ item, weekStart }: { item: Item; weekStart: string
         </section>
       )}
     </>
+  );
+}
+
+/** 이 가격이나 추천이 나온 GenRank.com 질문으로 가는 링크 */
+function SourceLink({ item, product, children }: { item: Item; product: Product; children: ReactNode }) {
+  return (
+    <a className={styles.small} href={questionUrl(item.questionSlug)} title={`GenRank.com “${item.question}”`}>
+      {children}
+      <span className="visually-hidden">, {product.name}, GenRank.com 질문 보기</span>
+    </a>
   );
 }
 

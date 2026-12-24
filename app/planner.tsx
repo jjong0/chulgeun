@@ -9,12 +9,14 @@ import layout from "@/components/layout.module.css";
 import { PlanForm } from "@/components/plan-form";
 import { PriceDetails, PriceForm } from "@/components/price-details";
 import { SearchBox, type ItemLink } from "@/components/search-box";
-import { SourceNote } from "@/components/source-note";
+import { FindingNote } from "@/components/finding-note";
+import { SourceNote, SourceQuestions } from "@/components/source-note";
 import { goalStore, keptStore, lookupStore, planStore, priceStore, stillToday, useToday } from "@/lib/browser-store";
 import { monthOf, shiftMarks } from "@/lib/calendar";
 import { addDays, dateText, priceText, won } from "@/lib/format";
+import { biggestFinding, type Finding } from "@/lib/finding";
 import { choose } from "@/lib/goal";
-import { countText, priceOf, saidBy, swapTo, withPrice, type Lookup, type Product } from "@/lib/pricing";
+import { countText, priceOf, questionUrl, saidBy, swapTo, withPrice, type Lookup, type Product } from "@/lib/pricing";
 import { countShifts, whyNoDate } from "@/lib/shifts";
 import styles from "./planner.module.css";
 
@@ -24,9 +26,9 @@ function noPriceText(product: Product): string {
   return `${said > 1 ? `AI ${said}곳이` : `${product.models[0]}가`} 추천했지만 가격은 말하지 않았어요. 사려는 곳의 가격을 넣으면 바로 세어 드려요.`;
 }
 
-type Props = { example: Lookup; title: ReactNode; itemLinks: ItemLink[]; links: ReactNode };
+type Props = { example: Lookup; findings: Finding[]; title: ReactNode; itemLinks: ItemLink[]; links: ReactNode };
 
-export function Planner({ example, title, itemLinks, links }: Props) {
+export function Planner({ example, findings, title, itemLinks, links }: Props) {
   const [plan] = planStore.use();
   const [goal, updateGoal] = goalStore.use();
   const [kept] = keptStore.use();
@@ -55,6 +57,7 @@ export function Planner({ example, title, itemLinks, links }: Props) {
       return { product: p, price, result: price && countShifts(price.max, plan, start), said: saidBy(p) };
     })
     .sort((a, b) => (a.price?.max ?? 0) - (b.price?.max ?? 0));
+  const finding = biggestFinding(findings, plan, start);
   const decided = goal?.entityId === product.entityId;
 
   const show = (next: Lookup) => {
@@ -101,6 +104,11 @@ export function Planner({ example, title, itemLinks, links }: Props) {
             ) : (
               <p className={styles.ask}>{noPriceText(product)}</p>
             )}
+            {!price?.mine && lookup.questions.length > 0 && (
+              <p className={styles.small}>
+                <SourceQuestions questions={lookup.questions} weekStart={lookup.weekStart} />
+              </p>
+            )}
             <div aria-live="polite">
               {price &&
                 result &&
@@ -117,7 +125,7 @@ export function Planner({ example, title, itemLinks, links }: Props) {
                 ))}
             </div>
             {price ? (
-              <PriceDetails key={product.entityId} product={product} price={price} onSave={savePrice} />
+              <PriceDetails key={product.entityId} product={product} price={price} questions={lookup.questions} weekStart={lookup.weekStart} onSave={savePrice} />
             ) : (
               <PriceForm key={product.entityId} product={product} price={null} onSave={savePrice} />
             )}
@@ -152,7 +160,11 @@ export function Planner({ example, title, itemLinks, links }: Props) {
         <section>
           <div className={styles.listHead}>
             <h2>AI가 함께 추천한 제품</h2>
-            {lookup.othersFrom && <p>“{lookup.othersFrom.text}”에 가격까지 답한 제품이에요. 누르면 바꿔서 세어 봐요.</p>}
+            {lookup.othersFrom && (
+              <p>
+                <a href={questionUrl(lookup.othersFrom.slug)}>“{lookup.othersFrom.text}”</a>에 가격까지 답한 제품이에요. 누르면 바꿔서 세어 봐요.
+              </p>
+            )}
           </div>
           <ul className={styles.list}>
             {others.map((row) => (
@@ -171,6 +183,8 @@ export function Planner({ example, title, itemLinks, links }: Props) {
           </ul>
         </section>
       )}
+
+      {finding && <FindingNote finding={finding} weekStart={example.weekStart} more />}
 
       <div className={form.row}>
         <span className={form.label}>AI 추천</span>

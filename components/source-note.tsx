@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import type { Question } from "@/lib/pricing";
+import { questionUrl, type Question } from "@/lib/pricing";
 import form from "./form.module.css";
 import styles from "./source-note.module.css";
 
@@ -29,7 +29,7 @@ export function SourceQuestions({ questions, weekStart }: { questions: Question[
       {questions.map((q, i) => (
         <Fragment key={q.slug}>
           {i > 0 && ", "}
-          <a href={`https://www.genrank.com/ko-kr/q/${q.slug}`}>“{q.text}”</a>
+          <a href={questionUrl(q.slug)}>“{q.text}”</a>
         </Fragment>
       ))}
       {weekStart && ` ${Number(weekStart.slice(5, 7))}월 ${Number(weekStart.slice(8))}일 측정 주`}

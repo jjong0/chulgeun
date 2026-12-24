@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ItemLinks } from "@/components/item-links";
 import { items, weekStart } from "@/lib/data";
+import { findingOf } from "@/lib/finding";
 import { savedLookup } from "@/lib/search";
 import { Planner } from "./planner";
 
@@ -10,6 +11,8 @@ const sure = priced.filter((p) => !p.price?.needsReview);
 const top = [...(sure.length ? sure : priced)].sort((a, b) => b.models.length - a.models.length)[0];
 const example = top && savedLookup(items, weekStart, top.entityId);
 
+const findings = items.flatMap((item) => findingOf(item) ?? []);
+
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
@@ -17,6 +20,7 @@ export default function Home() {
   return (
     <Planner
       example={example}
+      findings={findings}
       itemLinks={items.map(({ slug, label }) => ({ slug, label }))}
       title={
         <>

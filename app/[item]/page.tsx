@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { FindingNote } from "@/components/finding-note";
 import { ItemLinks } from "@/components/item-links";
 import layout from "@/components/layout.module.css";
 import { PlanForm } from "@/components/plan-form";
 import { SourceNote } from "@/components/source-note";
 import { getItem, items, weekStart } from "@/lib/data";
+import { findingOf } from "@/lib/finding";
 import { DEFAULT_PLAN_TEXT, countRange, ogImage } from "@/lib/site";
 import { ProductList } from "./product-list";
 import styles from "./page.module.css";
@@ -31,6 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/[item]">): Promis
 export default async function ItemPage({ params }: PageProps<"/[item]">) {
   const item = getItem((await params).item);
   if (!item) notFound();
+  const finding = findingOf(item);
   return (
     <main className={layout.sheet}>
       <div className={styles.top}>
@@ -45,6 +48,7 @@ export default async function ItemPage({ params }: PageProps<"/[item]">) {
       <section className={styles.plan} aria-label="내 근무표">
         <PlanForm />
       </section>
+      {finding && <FindingNote finding={finding} weekStart={weekStart} />}
       <ProductList item={item} weekStart={weekStart} />
       <SourceNote questions={[{ text: item.question, slug: item.questionSlug }]} weekStart={weekStart} />
     </main>

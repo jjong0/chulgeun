@@ -40,6 +40,12 @@
   color: var(--soft);
 }
 
+.source {
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--soft);
+}
+
 .form label {
   color: var(--print);
   font-size: 14px;
