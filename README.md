@@ -63,7 +63,7 @@ Node.js 24를 씁니다. 빌드할 때 Google Fonts에서 글꼴을 받으므로
 | `npm run typecheck` | 타입을 검사합니다. |
 | `npm run check-prices` | 다섯 품목의 이번 주 답변을 받아 `data/latest.json`을 갱신합니다. 키가 필요합니다. |
 
-GenRank.com의 한국 지수는 매주 바뀝니다. 새 측정이 나오면 `npm run check-prices`를 실행하고 다시 배포합니다. 품목마다 가격이 있는 제품이 3개 이상일 때만 파일을 바꾸고, 하나라도 모자라면 지난 데이터를 그대로 둡니다.
+GenRank.com의 한국 지수는 매주 일요일 새벽에 바뀝니다. [주간 작업](.github/workflows/update-prices.yml)이 일요일과 월요일 아침에 새 측정이 끝났는지 보고, 끝났으면 가격을 받아 테스트와 빌드를 거쳐 `main`에 올립니다. 품목마다 가격이 있는 제품이 3개 이상일 때만 파일을 바꾸고, 하나라도 모자라면 지난 데이터를 그대로 둡니다. 저장소를 복사해 쓴다면 GitHub의 Settings → Secrets and variables → Actions에 `GENRANK_API_KEY`를 넣어야 합니다.
 
 ## 쓴 GenRank.com API
 
@@ -73,6 +73,7 @@ GenRank.com의 한국 지수는 매주 바뀝니다. 새 측정이 나오면 `np
 | --- | --- | --- | --- |
 | `GET /entities/search` | 첫 화면 검색 | 이름이 맞는 제품 | 1건 |
 | `GET /entities/{id}` | 검색한 제품을 골랐을 때 | 그 제품이 추천된 질문 | 1건 |
+| `GET /runs` | `npm run check-prices` | 이번 주 측정이 끝났는지 | 1건 |
 | `GET /questions/results` | 검색한 제품을 골랐을 때, `npm run check-prices` | AI 답변 원문과 측정 주 | 질문마다 1건 |
 
 브라우저는 GenRank.com을 직접 부르지 않고, 이 앱의 서버 경로 두 개만 부릅니다.

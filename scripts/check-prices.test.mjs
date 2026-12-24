@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { analyze, displayName, extractQuotes, pickPrice, readPrices } from "../lib/extract.mjs";
-import { toLatest } from "./check-prices.mjs";
+import { finishedWeek, overdue, toLatest } from "./check-prices.mjs";
 
 const one = (s) => {
   const [p, ...rest] = readPrices(s);
@@ -267,4 +267,22 @@ test("월 할부금과 렌탈료는 제품값이 아니다", () => {
   assert.deepEqual(found("아이폰 17은 매달 약 5만 원씩 냅니다", "아이폰 17"), []);
   assert.deepEqual(found("아이폰 17 렌탈료는 4만 9,900원", "아이폰 17"), []);
   assert.deepEqual(found("아이폰 17은 2026년 9월 129만 원에 나왔어요", "아이폰 17"), [["아이폰 17", 1290000]]);
+});
+
+test("측정이 끝난 전국 측정 중 가장 최근 주를 고른다", () => {
+  const run = (week_start, status, scope = "national") => ({ week_start, status, scope });
+  assert.equal(finishedWeek([run("2026-12-27", "running"), run("2026-12-20", "completed"), run("2026-12-13", "completed")]), "2026-12-20");
+  assert.equal(finishedWeek([run("2026-12-13", "completed"), run("2026-12-20", "completed"), run("2026-12-27", "failed")]), "2026-12-20");
+  assert.equal(finishedWeek([run("2026-12-27", "completed", "regional"), run("2026-12-20", "completed")]), "2026-12-20");
+  assert.equal(finishedWeek([run("2026-12-27", "running")]), null);
+});
+
+test("월요일에도 이번 주 데이터가 없으면 늦은 것으로 본다", () => {
+  const at = (kst) => Date.parse(`${kst}+09:00`);
+  assert.equal(overdue("2026-12-20", at("2026-12-26T23:59")), false); // 토요일
+  assert.equal(overdue("2026-12-20", at("2026-12-27T07:17")), false); // 일요일
+  assert.equal(overdue("2026-12-20", at("2026-12-28T00:01")), true); // 월요일
+  assert.equal(overdue("2026-12-27", at("2026-12-28T07:17")), false);
+  assert.equal(overdue("2026-12-27", at("2027-01-02T12:00")), false); // 해가 바뀐 같은 주
+  assert.equal(overdue("2026-12-27", at("2027-01-04T07:17")), true);
 });

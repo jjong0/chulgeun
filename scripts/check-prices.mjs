@@ -1,6 +1,7 @@
 // GenRank의 AI 답변 원문에서 제품별 가격을 뽑아, 품목으로 쓸 수 있는지 확인한다.
-// 실행: node --env-file=.env.local scripts/check-prices.mjs   (Node 20.6 이상)
-import { mkdir, writeFile } from "node:fs/promises";
+// 실행: npm run check-prices
+// --if-new를 붙이면 새 주 측정이 끝났을 때만 답변을 받는다. 매주 도는 .github/workflows/update-prices.yml이 쓴다.
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { analyze, displayName } from "../lib/extract.mjs";
 
@@ -42,16 +43,31 @@ export function toLatest(report) {
 
 /* ---------- API ---------- */
 
-async function fetchResults(key) {
-  const query = new URLSearchParams({ slugs: ITEMS.map((i) => i.question).join(","), language: "ko" });
-  const res = await fetch(`${API}/questions/results?${query}`, {
+/** 측정이 끝난 가장 최근 주. 측정 중이거나 실패한 주는 답변이 덜 모였으므로 쓰지 않는다. */
+export function finishedWeek(runs) {
+  const weeks = runs.filter((r) => r.scope === "national" && r.status === "completed").map((r) => r.week_start);
+  return weeks.sort().at(-1) ?? null;
+}
+
+/** 월요일(한국 시간)이 됐는데도 이번 주 데이터가 없으면 측정이 늦거나 실패한 것이다. */
+export function overdue(saved, now = Date.now()) {
+  const today = new Date(now + 9 * 60 * 60_000);
+  const day = today.getUTCDay();
+  if (day === 0) return false; // 일요일에는 아직 측정 중일 수 있다
+  today.setUTCDate(today.getUTCDate() - day);
+  return saved < today.toISOString().slice(0, 10);
+}
+
+async function get(path, params, key) {
+  const query = new URLSearchParams({ ...params, language: "ko" });
+  const res = await fetch(`${API}${path}?${query}`, {
     headers: { Authorization: `Bearer ${key}` },
     signal: AbortSignal.timeout(30_000),
   });
   const body = await res.json().catch(() => null);
   if (res.ok) return body;
   const hint = {
-    401: "키가 틀렸거나 재발급으로 멈춘 키예요. .env.local을 확인하세요.",
+    401: "키가 틀렸거나 재발급으로 멈춘 키예요. .env.local이나 GitHub 저장소의 비밀 값을 확인하세요.",
     429: `한도를 넘었어요. ${res.headers.get("retry-after") ?? "?"}초 뒤에 다시 실행하세요.`,
     503: "GenRank 서버가 응답하지 않았어요. 잠시 뒤 다시 실행하세요.",
   }[res.status];
@@ -60,9 +76,20 @@ async function fetchResults(key) {
 
 async function main() {
   const key = process.env.GENRANK_API_KEY;
-  if (!key) throw new Error("GENRANK_API_KEY가 없어요. .env.local에 넣고 --env-file=.env.local을 붙여 실행하세요.");
+  if (!key) throw new Error("GENRANK_API_KEY가 없어요. .env.local이나 GitHub 저장소의 비밀 값에 넣어 주세요.");
 
-  const body = await fetchResults(key);
+  const week = finishedWeek((await get("/runs", { weeks: "4" }, key)).runs ?? []);
+  if (!week) throw new Error("최근 4주 안에 끝난 측정이 없어요.");
+  if (process.argv.includes("--if-new")) {
+    const saved = await readFile("data/latest.json", "utf8").then((s) => JSON.parse(s).weekStart, () => "");
+    if (saved >= week && overdue(saved)) throw new Error(`이번 주 측정이 아직 끝나지 않았어요. 지금 데이터는 ${saved} 주예요.`);
+    if (saved >= week) {
+      console.log(`이미 ${saved} 주 데이터예요. 새로 끝난 측정이 없어요.`);
+      return;
+    }
+  }
+
+  const body = await get("/questions/results", { slugs: ITEMS.map((i) => i.question).join(",") }, key);
   const bySlug = new Map((body.results ?? []).map((r) => [r.question.slug, r]));
   const report = [];
   const won = (n) => n.toLocaleString("ko-KR");
@@ -88,12 +115,13 @@ async function main() {
   await writeFile("data/price-check.json", JSON.stringify(report, null, 2));
   console.log(`\n통과 ${report.filter((r) => r.pass).length}/${ITEMS.length}. 근거 문장은 data/price-check.json에 저장했어요.`);
 
-  // 하나라도 모자라면 화면은 지난 데이터를 그대로 쓴다.
-  if (report.length === ITEMS.length && report.every((r) => r.pass)) {
+  // 하나라도 모자라거나 측정이 끝난 주의 답변이 아니면 화면은 지난 데이터를 그대로 쓴다.
+  if (report.length === ITEMS.length && report.every((r) => r.pass && r.weekStart === week)) {
     await writeFile("data/latest.json", JSON.stringify(toLatest(report), null, 2) + "\n");
     console.log("화면에 쓸 data/latest.json도 갱신했어요.");
   } else {
-    console.log("통과하지 못한 품목이 있어 data/latest.json은 바꾸지 않았어요.");
+    console.log(`${week} 주 데이터가 모두 통과하지 못해 data/latest.json은 바꾸지 않았어요.`);
+    process.exitCode = 1; // 매주 도는 작업이 실패로 끝나 알림이 가게 한다
   }
 }
 

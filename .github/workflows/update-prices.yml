@@ -1,0 +1,59 @@
+name: 주간 가격 갱신
+
+# GenRank.com은 일요일 새벽(한국 시간)에 새로 측정한다. 아침에 받고, 월요일 아침에 한 번 더 본다.
+# 이미 새 주 데이터가 있으면 측정 상태만 확인하고 끝난다. main에 올리면 Vercel이 다시 배포한다.
+on:
+  schedule:
+    - cron: "17 22 * * 6" # 일요일 07:17 (한국 시간)
+    - cron: "17 22 * * 0" # 월요일 07:17 (한국 시간)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-prices
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false # 설치한 패키지가 쓰기 토큰을 읽지 못하게 한다
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+
+      - name: 새 주 가격 받기
+        id: prices
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: |
+          node scripts/check-prices.mjs --if-new
+          if git diff --quiet -- data/latest.json; then echo "changed=false"; else echo "changed=true"; fi >> "$GITHUB_OUTPUT"
+
+      # 새 데이터로 테스트와 빌드가 되는 것을 본 뒤에만 올린다.
+      - name: 테스트와 빌드
+        if: steps.prices.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      # Vercel 무료 요금제는 저장소 주인이 쓴 커밋을 배포하므로 작성자를 주인으로 적는다.
+      - name: 올리기
+        if: steps.prices.outputs.changed == 'true'
+        env:
+          TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+          OWNER_ID: ${{ github.repository_owner_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          week=$(node -p "require('./data/latest.json').weekStart")
+          git commit -m "$week 주 가격으로 갱신" --author "$OWNER <$OWNER_ID+$OWNER@users.noreply.github.com>" -- data/latest.json
+          # 그사이 main이 바뀌었으면 거절되어 실패로 끝난다. 검사하지 않은 조합은 올리지 않는다.
+          git push "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:main
